@@ -1,50 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Projects | Enoch Liu</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Enoch Liu</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <canvas id="math-canvas" aria-hidden="true"></canvas>
 
-  <header>
-    <h1>Projects</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="projects.html">Projects</a>
-    </nav>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span>∑</span> Enoch Liu</a>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#toolkit">Toolkit</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="index.html#timeline">Timeline</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><button id="theme-toggle" class="theme-btn" type="button">Dark</button></li>
+      </ul>
+    </div>
   </header>
 
-  <section>
-    <h2>Current / Ongoing</h2>
+  <main>
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Archive</span>
+            <h1>All Projects & Writeups</h1>
+            <p>Browse mathematical writeups, PDFs, and statistical modeling projects. Filter by category below.</p>
+          </div>
+          <a href="index.html" class="btn btn-secondary">← Back Home</a>
+        </div>
 
-    <div class="project">
-      <h3 class="project-title"><a href="#">Project Name</a></h3>
-      <p class="project-meta">Python · Finance · In progress</p>
-      <p>
-        What problem you’re working on, why it’s interesting,
-        and what you’re trying to learn.
-      </p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Completed</h2>
-
-    <div class="project">
-      <h3 class="project-title"><a href="#">Finished Project</a></h3>
-      <p class="project-meta">Research · Writing · 2024</p>
-      <p>
-        A short explanation of the idea, approach,
-        and what you took away from it.
-      </p>
-    </div>
-  </section>
+        <div id="filter-bar" class="filter-bar"></div>
+        <div id="projects-grid" class="projects-grid" data-featured="false"></div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <p>Back to <a href="index.html">home</a>.</p>
+    <div class="container">© 2026 Enoch Liu. Hosted on GitHub Pages.</div>
   </footer>
-
 </body>
 </html>
