@@ -156,34 +156,144 @@ const DISTRIBUTIONS = {
   normal: {
     filename: 'normal_density.R',
     formula: 'f(x) = (σ√2π)⁻¹ exp(−½((x−μ)/σ)²)',
-    path: 'M 24 112 C 72 111, 102 96, 126 60 C 148 26, 164 16, 180 16 C 196 16, 212 26, 234 60 C 258 96, 288 111, 336 112',
-    fill: 'M 24 112 C 72 111, 102 96, 126 60 C 148 26, 164 16, 180 16 C 196 16, 212 26, 234 60 C 258 96, 288 111, 336 112 Z',
-    mu: '0.00',
-    sigma: '1.00',
+    baseMu: 0,
+    baseSigma: 1.0,
     r2: '0.94',
+    density: (x, mu, sigma) => {
+      const z = (x - mu) / sigma;
+      return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
+    },
   },
   skewed: {
     filename: 'lognormal_pdf.R',
     formula: 'f(x) = (xσ√2π)⁻¹ exp(−(ln x−μ)² / 2σ²)',
-    path: 'M 24 112 C 48 112, 66 96, 86 44 C 102 10, 124 18, 152 48 C 192 92, 248 109, 336 112',
-    fill: 'M 24 112 C 48 112, 66 96, 86 44 C 102 10, 124 18, 152 48 C 192 92, 248 109, 336 112 Z',
-    mu: '1.65',
-    sigma: '1.31',
+    baseMu: 0.4,
+    baseSigma: 0.8,
     r2: '0.91',
+    density: (x, mu, sigma) => {
+      const u = x + 3.2;
+      if (u <= 0.05) return 0;
+      const z = (Math.log(u) - (mu * 0.35 + 0.5)) / (sigma * 0.65);
+      return Math.exp(-0.5 * z * z) / (u * sigma * 0.65 * Math.sqrt(2 * Math.PI));
+    },
   },
   bimodal: {
     filename: 'gaussian_mixture.R',
     formula: 'f(x) = π₁·N(μ₁, σ₁²) + π₂·N(μ₂, σ₂²)',
-    path: 'M 24 112 C 62 110, 86 64, 114 28 C 138 0, 160 72, 180 76 C 200 72, 222 10, 246 34 C 274 68, 298 110, 336 112',
-    fill: 'M 24 112 C 62 110, 86 64, 114 28 C 138 0, 160 72, 180 76 C 200 72, 222 10, 246 34 C 274 68, 298 110, 336 112 Z',
-    mu: '0.42',
-    sigma: '1.84',
+    baseMu: 0,
+    baseSigma: 1.0,
     r2: '0.96',
+    density: (x, mu, sigma) => {
+      const s = Math.max(0.45, sigma * 0.68);
+      const g1 = Math.exp(-0.5 * Math.pow((x - (mu - 1.45)) / s, 2)) / (s * Math.sqrt(2 * Math.PI));
+      const g2 = Math.exp(-0.5 * Math.pow((x - (mu + 1.45)) / s, 2)) / (s * Math.sqrt(2 * Math.PI));
+      return 0.5 * (g1 + g2);
+    },
   },
 };
 
-let activeTag = 'All';
-let toastTimer = null;
+let activeDistKey = 'normal';
+
+function updateDistributionPlot() {
+  const d = DISTRIBUTIONS[activeDistKey] || DISTRIBUTIONS.normal;
+  const muSlider = document.getElementById('slider-mu');
+  const sigmaSlider = document.getElementById('slider-sigma');
+
+  const mu = muSlider ? parseFloat(muSlider.value) : d.baseMu;
+  const sigma = sigmaSlider ? parseFloat(sigmaSlider.value) : d.baseSigma;
+
+  const width = 360;
+  const baseline = 112;
+  const topY = 18;
+  const xMin = -4.5;
+  const xMax = 4.5;
+  const samples = 110;
+
+  const points = [];
+  let maxVal = 0;
+  for (let i = 0; i <= samples; i++) {
+    const x = xMin + ((xMax - xMin) * i) / samples;
+    const yVal = d.density(x, mu, sigma);
+    if (yVal > maxVal) maxVal = yVal;
+    points.push({ x, yVal });
+  }
+  maxVal = Math.max(maxVal, 1e-4);
+
+  const toSvgX = (x) => 16 + ((x - xMin) / (xMax - xMin)) * (width - 32);
+  const toSvgY = (yVal) => baseline - (yVal / maxVal) * (baseline - topY);
+
+  const strokePath = points
+    .map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${toSvgX(p.x).toFixed(1)} ${toSvgY(p.yVal).toFixed(1)}`)
+    .join(' ');
+  const fillPath = `${strokePath} L ${toSvgX(xMax).toFixed(1)} ${baseline} L ${toSvgX(xMin).toFixed(1)} ${baseline} Z`;
+
+  const strokeEl = document.getElementById('dist-stroke-path');
+  const fillEl = document.getElementById('dist-fill-path');
+  const guideEl = document.getElementById('dist-mean-guide');
+  const muLabel = document.getElementById('dist-mu-label');
+  const leftLabel = document.getElementById('dist-left-label');
+  const rightLabel = document.getElementById('dist-right-label');
+
+  if (strokeEl) strokeEl.setAttribute('d', strokePath);
+  if (fillEl) fillEl.setAttribute('d', fillPath);
+
+  const meanX = Math.min(340, Math.max(20, toSvgX(mu)));
+  const leftX = Math.min(330, Math.max(24, toSvgX(mu - sigma)));
+  const rightX = Math.min(336, Math.max(30, toSvgX(mu + sigma)));
+
+  if (guideEl) {
+    guideEl.setAttribute('x1', meanX.toFixed(1));
+    guideEl.setAttribute('x2', meanX.toFixed(1));
+  }
+  if (muLabel) muLabel.setAttribute('x', meanX.toFixed(1));
+  if (leftLabel) leftLabel.setAttribute('x', leftX.toFixed(1));
+  if (rightLabel) rightLabel.setAttribute('x', rightX.toFixed(1));
+
+  const fn = document.getElementById('dist-filename');
+  const fm = document.getElementById('dist-formula');
+  const muVal = document.getElementById('slider-mu-val');
+  const sigmaVal = document.getElementById('slider-sigma-val');
+  const statMu = document.getElementById('stat-mu');
+  const statSigma = document.getElementById('stat-sigma');
+  const statR2 = document.getElementById('stat-r2');
+
+  if (fn) fn.textContent = d.filename;
+  if (fm) fm.textContent = d.formula;
+  if (muVal) muVal.textContent = mu.toFixed(1);
+  if (sigmaVal) sigmaVal.textContent = sigma.toFixed(1);
+  if (statMu) statMu.textContent = mu.toFixed(2);
+  if (statSigma) statSigma.textContent = sigma.toFixed(2);
+  if (statR2) statR2.textContent = d.r2;
+}
+
+function initDistributionControls() {
+  const muSlider = document.getElementById('slider-mu');
+  const sigmaSlider = document.getElementById('slider-sigma');
+
+  document.querySelectorAll('.dist-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-dist');
+      const d = DISTRIBUTIONS[key];
+      if (!d) return;
+
+      activeDistKey = key;
+      document.querySelectorAll('.dist-btn').forEach((b) => {
+        const active = b === btn;
+        b.className = active
+          ? 'dist-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all'
+          : 'dist-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+      });
+
+      if (muSlider) muSlider.value = String(d.baseMu);
+      if (sigmaSlider) sigmaSlider.value = String(d.baseSigma);
+      updateDistributionPlot();
+    });
+  });
+
+  if (muSlider) muSlider.addEventListener('input', updateDistributionPlot);
+  if (sigmaSlider) sigmaSlider.addEventListener('input', updateDistributionPlot);
+  updateDistributionPlot();
+}
 
 function showToast(message) {
   try {
