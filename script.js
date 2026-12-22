@@ -25,14 +25,14 @@ const SITE_CONFIG = {
       ],
     },
     {
-      category: 'Statistical Inference',
-      symbol: 'θ̂',
+      category: 'Algebra & Discrete Math',
+      symbol: 'ℤ',
       items: [
-        'Bayesian Modeling',
-        'Regression & GLMs',
-        'Causal Inference',
-        'Time Series',
-        'Hypothesis Testing',
+        'Group Theory',
+        'Abstract Algebra',
+        'Combinatorics',
+        'Graph Theory',
+        'Number Theory',
       ],
     },
     {
