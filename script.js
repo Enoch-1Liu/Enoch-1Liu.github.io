@@ -477,6 +477,15 @@ function initControls() {
   }
 }
 
+const MATH_EQUATIONS = [
+  'f(x) = (σ√2π)⁻¹ exp(−½((x−μ)/σ)²)',
+  'P(A | B) = P(B | A)P(A) / P(B)',
+  '𝔼[X] = ∫₋∞^∞ x f(x) dx',
+  'Var(X) = 𝔼[X²] − (𝔼[X])²',
+  'ŷ = Xβ̂,   β̂ = (XᵀX)⁻¹Xᵀy',
+  '∇ℓ(θ) = 0',
+];
+
 function initMathBackground() {
   const canvas = document.getElementById('math-bg-canvas');
   if (!canvas) return;
@@ -497,6 +506,16 @@ function initMathBackground() {
     char: symbols[i % symbols.length],
     size: 13 + Math.random() * 13,
     alpha: 0.07 + Math.random() * 0.09,
+  }));
+
+  const equations = MATH_EQUATIONS.map((text, i) => ({
+    text,
+    x: (i + 0.5) / MATH_EQUATIONS.length,
+    y: 0.16 + ((i * 0.19) % 0.68),
+    vx: (i % 2 === 0 ? 1 : -1) * (0.00007 + (i % 3) * 0.000025),
+    vy: Math.sin(i * 1.7) * 0.00003,
+    size: 12 + (i % 2) * 2,
+    alpha: 0.09 + (i % 3) * 0.025,
   }));
 
   const nodes = Array.from({ length: 16 }, () => ({
@@ -522,7 +541,9 @@ function initMathBackground() {
     const curveColor = isDark ? 'rgba(129, 140, 248, 0.14)' : 'rgba(79, 70, 229, 0.10)';
     const nodeColor = isDark ? 'rgba(52, 211, 153, 0.18)' : 'rgba(5, 150, 105, 0.14)';
     const symbolRgb = isDark ? '148, 163, 184' : '51, 65, 85';
+    const eqRgb = isDark ? '129, 140, 248' : '79, 70, 229';
 
+    // 1. Coordinate grid
     const step = 64;
     ctx.strokeStyle = gridColor;
     ctx.lineWidth = 1;
@@ -537,6 +558,7 @@ function initMathBackground() {
     }
     ctx.stroke();
 
+    // 2. Drifting Gaussian bell curve
     ctx.strokeStyle = curveColor;
     ctx.lineWidth = 1.6;
     ctx.beginPath();
@@ -552,6 +574,7 @@ function initMathBackground() {
     }
     ctx.stroke();
 
+    // 3. Scatter nodes & links
     nodes.forEach((n) => {
       n.x = (n.x + n.vx + 1) % 1;
       n.y = (n.y + n.vy + 1) % 1;
@@ -577,6 +600,7 @@ function initMathBackground() {
       ctx.fill();
     });
 
+    // 4. Floating math symbols
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     particles.forEach((p) => {
@@ -585,6 +609,20 @@ function initMathBackground() {
       ctx.font = `${p.size}px "JetBrains Mono", monospace`;
       ctx.fillStyle = `rgba(${symbolRgb}, ${isDark ? p.alpha : p.alpha * 0.85})`;
       ctx.fillText(p.char, p.x * width, p.y * height);
+    });
+
+    // 5. Moving equations
+    equations.forEach((eq, idx) => {
+      eq.x += eq.vx;
+      eq.y += eq.vy + Math.sin(time * 0.0004 + idx) * 0.00004;
+      if (eq.x > 1.15) eq.x = -0.15;
+      if (eq.x < -0.15) eq.x = 1.15;
+      if (eq.y > 0.95) eq.y = 0.08;
+      if (eq.y < 0.08) eq.y = 0.95;
+
+      ctx.font = `${eq.size}px "JetBrains Mono", monospace`;
+      ctx.fillStyle = `rgba(${eqRgb}, ${isDark ? eq.alpha : eq.alpha * 0.8})`;
+      ctx.fillText(eq.text, eq.x * width, eq.y * height);
     });
 
     time += 16;
