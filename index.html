@@ -1,94 +1,1215 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <title>Enoch Liu | Mathematics & Data Science</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enoch Liu — Portfolio</title>
+  <meta name="description" content="Personal portfolio of Enoch Liu — Software Developer & Builder." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Prevent theme flash: apply saved or preferred theme before paint -->
+  <script>
+    (function () {
+      try {
+        const stored = localStorage.getItem('enoch-portfolio-theme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else if (stored === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          // Default to dark mode unless system explicitly prefers light
+          const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          if (!prefersLight) {
+            document.documentElement.classList.add('dark');
+          }
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            accent: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle animated ambient glow for the hero section */
+    @keyframes ambientFloat {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translate3d(24px, -18px, 0) scale(1.06);
+        opacity: 0.65;
+      }
+    }
+    .hero-glow {
+      animation: ambientFloat 14s ease-in-out infinite;
+    }
+
+    /* Scroll reveal utility classes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55);
+    }
+  </style>
 </head>
 
-<body>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 font-sans antialiased selection:bg-accent-500/20 selection:text-accent-600 dark:selection:text-accent-400 transition-colors duration-300 overflow-x-hidden">
 
-  <header>
-    <h1>Enoch Liu</h1>
-    <p class="tagline">
-      Mathematics & Data Science student at Saint Joseph's University.
-      Interested in Quantitative Finance, Data Science, Applied Mathematics, and Statistics & Probability.
-    </p>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="projects.html">Projects</a>
-    </nav>
+  <!-- =====================================================================
+       STICKY GLASSMORPHIC NAVBAR
+  ====================================================================== -->
+  <header
+    id="navbar"
+    class="fixed top-0 inset-x-0 z-40 border-b border-zinc-200/70 dark:border-zinc-800/70 bg-white/75 dark:bg-[#09090b]/75 backdrop-blur-md transition-colors duration-300"
+  >
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Monogram -->
+      <a
+        href="#top"
+        class="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 rounded-lg"
+        aria-label="Back to top"
+      >
+        <span
+          id="nav-initials"
+          class="w-9 h-9 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-display font-bold text-sm flex items-center justify-center tracking-tight shadow-sm group-hover:scale-105 transition-transform"
+        >
+          EL
+        </span>
+        <span id="nav-name" class="font-display font-semibold text-base tracking-tight text-zinc-900 dark:text-zinc-100">
+          Enoch Liu
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Primary">
+        <a href="#about" data-nav-link="about" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+          About
+        </a>
+        <a href="#projects" data-nav-link="projects" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+          Projects
+        </a>
+        <a href="#experience" data-nav-link="experience" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+          Experience
+        </a>
+        <a href="#contact" data-nav-link="contact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+          Contact
+        </a>
+      </nav>
+
+      <!-- Right Controls: Theme Toggle + Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button
+          id="theme-toggle"
+          type="button"
+          class="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+          aria-label="Toggle color theme"
+          title="Toggle Dark / Light Mode"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-all"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div
+      id="mobile-menu"
+      class="hidden md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-[#09090b]/95 backdrop-blur-lg"
+    >
+      <nav class="px-4 py-4 flex flex-col gap-1" aria-label="Mobile navigation">
+        <a href="#about" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">About</a>
+        <a href="#projects" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">Projects</a>
+        <a href="#experience" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">Experience</a>
+        <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">Contact</a>
+      </nav>
+    </div>
   </header>
 
-  <section>
-    <h2>What I’m Doing Now</h2>
-    <p>
-      Currently working on ___, learning ___, and exploring ___.
-      This site is a place to keep track of what I’m building and to provide a more in-depth view of my projects and involvement.
-    </p>
-  </section>
-  
-  <section>
-    <h2>Highlighted Projects</h2>
+  <main id="top" class="relative pt-16">
+    <!-- ===================================================================
+         HERO SECTION
+    ==================================================================== -->
+    <section class="relative overflow-hidden border-b border-zinc-200/70 dark:border-zinc-800/70">
+      <!-- Tasteful ambient background glow -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="hero-glow absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-gradient-to-tr from-accent-500/20 via-sky-400/15 to-purple-500/20 blur-3xl dark:from-accent-500/20 dark:via-sky-500/10 dark:to-indigo-500/20"></div>
+        <div class="hero-glow absolute top-1/2 -left-32 w-[340px] h-[340px] rounded-full bg-gradient-to-br from-emerald-400/10 via-accent-400/10 to-transparent blur-3xl" style="animation-delay: -6s;"></div>
+      </div>
 
-    <div class="project">
-      <h3 class="project-title">Algebra and the Rubik's Cube</h3>
-      <p class="project-meta">Mathematics · Writing · February-March 2026</p>
-      <p>
-        This is an exploratory, casual paper about learning about the Rubik's Cube and Abstract Algebra. It is meant as my own interpretation of
-        introductory algebra topics and how to tackle a difficult topic. This also connects two related topics: the Rubik's Cube, which I have been 
-        playing with for much of my life, and Abstract Algebra, which I took Fall 2025.
-      </p>
-      <p>
-        <a href="pdfs/algebra-cube.pdf" target="_blank" rel="noopener"><strong>View project (PDF) &rarr;</strong></a>
-      </p>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Left Column: Intro & CTAs -->
+          <div class="lg:col-span-7 space-y-7">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 shadow-sm">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <span id="hero-status" class="font-mono text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                Available for opportunities
+              </span>
+            </div>
+
+            <!-- Headline -->
+            <div class="space-y-4">
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-[1.08]">
+                Hi, I'm <span id="hero-name" class="bg-gradient-to-r from-zinc-900 via-zinc-700 to-zinc-900 dark:from-white dark:via-zinc-200 dark:to-zinc-400 bg-clip-text text-transparent">Enoch Liu</span>.
+              </h1>
+              <p id="hero-role" class="font-display text-xl sm:text-2xl font-semibold text-zinc-600 dark:text-zinc-400">
+                Software Developer &amp; Systems Builder
+              </p>
+              <p id="hero-tagline" class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
+                I design and engineer clean, fast, and reliable software—from thoughtful web applications to practical developer tools.
+              </p>
+            </div>
+
+            <!-- CTAs -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a
+                href="#projects"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-medium text-sm shadow-sm hover:bg-zinc-800 dark:hover:bg-white hover:-translate-y-0.5 transition-all"
+              >
+                Explore Projects
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a
+                href="#contact"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white/70 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 font-medium text-sm hover:border-zinc-400 dark:hover:border-zinc-600 hover:-translate-y-0.5 transition-all"
+              >
+                Contact Me
+              </a>
+              <a
+                id="hero-github-link"
+                href="https://github.com/Enoch-1Liu"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                </svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Profile / Code Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 shadow-xl shadow-zinc-200/40 dark:shadow-black/40 overflow-hidden backdrop-blur-sm">
+              <!-- Window Chrome -->
+              <div class="px-4 py-3 border-b border-zinc-200/80 dark:border-zinc-800/80 flex items-center justify-between bg-zinc-50/80 dark:bg-zinc-950/60">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                </div>
+                <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">profile.json</span>
+                <span class="w-8"></span>
+              </div>
+
+              <!-- Profile Facts -->
+              <div id="hero-profile-card" class="p-6 font-mono text-xs sm:text-sm space-y-3 leading-relaxed">
+                <!-- Populated dynamically from SITE_CONFIG -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ABOUT & SKILLS SECTION
+    ==================================================================== -->
+    <section id="about" class="py-20 sm:py-28 border-b border-zinc-200/70 dark:border-zinc-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">01 / About</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">
+            Background &amp; Toolkit
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <!-- Bio Column -->
+          <div class="lg:col-span-6 space-y-5 reveal">
+            <div id="about-bio" class="space-y-4 text-zinc-600 dark:text-zinc-400 leading-relaxed text-base">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Skills Column -->
+          <div class="lg:col-span-6 reveal">
+            <div id="skills-container" class="space-y-6">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PROJECTS SHOWCASE SECTION
+    ==================================================================== -->
+    <section id="projects" class="py-20 sm:py-28 border-b border-zinc-200/70 dark:border-zinc-800/70 bg-zinc-100/40 dark:bg-zinc-950/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">02 / Selected Work</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">
+              Projects
+            </h2>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div id="project-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         EXPERIENCE & EDUCATION TIMELINE
+    ==================================================================== -->
+    <section id="experience" class="py-20 sm:py-28 border-b border-zinc-200/70 dark:border-zinc-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-14">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">03 / Journey</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">
+            Experience &amp; Education
+          </h2>
+        </div>
+
+        <div id="experience-timeline" class="relative border-l border-zinc-200 dark:border-zinc-800 ml-3 sm:ml-4 space-y-10">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CONTACT SECTION
+    ==================================================================== -->
+    <section id="contact" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent-600 dark:text-accent-400 mb-2">04 / Contact</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white">
+            Let's Connect
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Left: Direct Contact & Copy Email -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Whether you have a project idea, an opportunity to discuss, or just want to say hello, my inbox is always open.
+            </p>
+
+            <!-- Copy Email Card -->
+            <div class="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Direct Email</p>
+                <p id="contact-email-display" class="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                  enoch.liu@example.com
+                </p>
+              </div>
+              <button
+                id="copy-email-btn"
+                type="button"
+                class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-medium hover:bg-zinc-800 dark:hover:bg-white transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                Copy Email
+              </button>
+            </div>
+
+            <!-- Social Links -->
+            <div id="contact-socials" class="flex flex-wrap gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Right: Contact Form -->
+          <div class="lg:col-span-7 reveal">
+            <form
+              id="contact-form"
+              class="p-6 sm:p-8 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 space-y-5"
+            >
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="form-name" class="block text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+                    Your Name
+                  </label>
+                  <input
+                    id="form-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Alex Chen"
+                    class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-accent-500/40 focus:border-accent-500 transition-all"
+                  />
+                </div>
+                <div>
+                  <label for="form-email" class="block text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+                    Your Email
+                  </label>
+                  <input
+                    id="form-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="alex@example.com"
+                    class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-accent-500/40 focus:border-accent-500 transition-all"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="form-subject" class="block text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+                  Subject
+                </label>
+                <input
+                  id="form-subject"
+                  name="subject"
+                  type="text"
+                  required
+                  placeholder="Project inquiry or hello"
+                  class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-accent-500/40 focus:border-accent-500 transition-all"
+                />
+              </div>
+
+              <div>
+                <label for="form-message" class="block text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
+                  Message
+                </label>
+                <textarea
+                  id="form-message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Tell me a bit about what you're working on..."
+                  class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-accent-500/40 focus:border-accent-500 transition-all resize-y"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                <p class="text-xs text-zinc-500 dark:text-zinc-400">
+                  Opens your default email client (or submits via Formspree if configured).
+                </p>
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-sm font-medium hover:bg-zinc-800 dark:hover:bg-white transition-all"
+                >
+                  Send Message
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       MINIMALIST FOOTER
+  ====================================================================== -->
+  <footer class="border-t border-zinc-200/70 dark:border-zinc-800/70 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500 dark:text-zinc-400">
+      <p id="footer-copyright">&copy; 2026 Enoch Liu. All rights reserved.</p>
+      <div class="flex items-center gap-5">
+        <a
+          id="footer-github"
+          href="https://github.com/Enoch-1Liu"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+        >
+          GitHub
+        </a>
+        <a
+          href="#top"
+          class="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+        >
+          Back to top
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+          </svg>
+        </a>
+      </div>
     </div>
-
-    <div class="project">
-      <h3 class="project-title"><a href="#">Another Project</a></h3>
-      <p class="project-meta">Research · Writing · Mathematics</p>
-      <p>
-        A sentence or two explaining the idea.
-      </p>
-    </div>
-
-    <p style="text-align: right; font-weight: 500;">
-      &rarr; <a href="projects.html">View full projects list</a>
-    </p>
-  </section>
-
-  <section>
-    <h2>Experience & Involvement</h2>
-    <ul>
-      <li>
-        <strong>Role / Organization</strong> — what you worked on or contributed
-      </li>
-      <li>
-        <strong>Class / Program</strong> — relevant focus or outcome
-      </li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Skills & Interests</h2>
-    <p>
-      Python, Data Analysis, Applied Math, Writing, Quantitative Finance, Systems Thinking, Learning New Tools.
-    </p>
-  </section>
-
-  <section>
-    <h2>Contact</h2>
-    <p>
-      <a href="https://github.com/Enoch-1Liu" target="_blank">GitHub</a> ·
-      <a href="mailto:enochliu2024@gmail.com">Email</a> ·
-      <a href="https://www.linkedin.com/in/enoch-liu1/" target="_blank">LinkedIn</a>
-    </p>
-  </section>
-
-  <footer>
-    <p>Built with plain HTML & GitHub Pages.</p>
   </footer>
 
+  <!-- =====================================================================
+       PROJECT DETAIL MODAL
+  ====================================================================== -->
+  <div
+    id="project-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div
+      id="modal-panel"
+      class="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 sm:p-8 shadow-2xl"
+    >
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <span id="modal-category" class="font-mono text-xs uppercase tracking-wider text-accent-600 dark:text-accent-400"></span>
+          <h3 id="modal-title" class="font-display text-2xl font-bold text-zinc-900 dark:text-white mt-1"></h3>
+        </div>
+        <button
+          id="modal-close-btn"
+          type="button"
+          class="p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors"
+          aria-label="Close project details"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="modal-details" class="text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6"></p>
+
+      <div class="mb-6">
+        <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">Key Highlights</h4>
+        <ul id="modal-highlights" class="space-y-2 text-sm text-zinc-700 dark:text-zinc-300"></ul>
+      </div>
+
+      <div class="mb-7">
+        <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">Tech Stack</h4>
+        <div id="modal-tech" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="modal-links" class="flex flex-wrap items-center gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-800"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION
+  ====================================================================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div class="px-4 py-3 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-sm font-medium shadow-lg flex items-center gap-2.5">
+      <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION SCRIPT & SITE_CONFIG
+  ====================================================================== -->
+  <script>
+    /**
+     * =====================================================================
+     * SITE_CONFIG — EDIT THIS OBJECT TO CUSTOMIZE YOUR ENTIRE PORTFOLIO
+     * =====================================================================
+     * Simply update your bio, email, skills, projects, and timeline items
+     * below. The page automatically renders all sections from this object.
+     */
+    const SITE_CONFIG = {
+      personal: {
+        name: 'Enoch Liu',
+        initials: 'EL',
+        role: 'Software Developer & Systems Builder',
+        availability: 'Available for opportunities',
+        tagline:
+          'I design and engineer clean, fast, and reliable software—from thoughtful web applications to practical developer tools.',
+        location: 'United States',
+        focus: 'Full-Stack Web & Systems',
+        primaryStack: 'TypeScript, Python, React, Node.js',
+        email: 'enoch.liu@example.com', // Replace with your real email address
+        githubUrl: 'https://github.com/Enoch-1Liu',
+        linkedinUrl: 'https://linkedin.com/in/your-handle', // Replace with your LinkedIn URL
+        /**
+         * OPTIONAL: Zero-backend Contact Form on GitHub Pages via Formspree
+         * 1. Create a free form at https://formspree.io
+         * 2. Paste your endpoint URL below (e.g. 'https://formspree.io/f/xxxxxxx')
+         * 3. Leave empty '' to use the default mailto: fallback.
+         */
+        formspreeEndpoint: '',
+      },
+
+      about: [
+        "I'm Enoch Liu, a developer who enjoys turning complex problems into clean, maintainable software. I care deeply about performance, thoughtful architecture, and interfaces that feel effortless to use.",
+        'Whether I am building full-stack web applications, automating workflows with CLI utilities, or experimenting with new systems concepts, I focus on writing clear code and shipping work that holds up in the real world.',
+        'Outside of coding, I enjoy learning about distributed systems, refining my developer setup, and collaborating with people who care about craft.',
+      ],
+
+      skills: {
+        Languages: ['TypeScript', 'JavaScript (ES6+)', 'Python', 'C++', 'SQL', 'HTML / CSS'],
+        'Frameworks & Web': ['React', 'Next.js', 'Node.js', 'Express', 'Tailwind CSS', 'REST APIs'],
+        'Tools & Platforms': ['Git & GitHub', 'Docker', 'Linux', 'PostgreSQL', 'GitHub Actions', 'VS Code'],
+      },
+
+      projects: [
+        {
+          id: 'taskflow-workspace',
+          title: 'TaskFlow Workspace',
+          category: 'Web Apps',
+          year: '2026',
+          summary:
+            'A keyboard-first personal project and task manager with instant search, markdown notes, and local-first sync.',
+          details:
+            'Built to replace bloated productivity tools with a fast, distraction-free workspace. TaskFlow supports command-palette navigation, custom priority views, and offline persistence so you can organize projects without friction.',
+          highlights: [
+            'Sub-50ms client-side search and filtering across tasks and notes.',
+            'Full keyboard navigation with a customizable command palette.',
+            'Responsive dark/light interface with automatic localStorage persistence.',
+          ],
+          techStack: ['TypeScript', 'React', 'Tailwind CSS', 'IndexedDB'],
+          repoUrl: 'https://github.com/Enoch-1Liu',
+          liveUrl: 'https://enoch-1liu.github.io',
+        },
+        {
+          id: 'devpulse-cli',
+          title: 'DevPulse CLI',
+          category: 'Tools & Systems',
+          year: '2025',
+          summary:
+            'A lightweight command-line utility for monitoring local microservices, port usage, and build logs in one terminal view.',
+          details:
+            'DevPulse eliminates the need to juggle five terminal tabs during local development. It reads a simple YAML config, spawns your dev servers, and presents structured, color-coded logs with automatic restart on crash.',
+          highlights: [
+            'Zero-config port conflict detection and graceful process cleanup.',
+            'Structured log filtering by service name and severity level.',
+            'Cross-platform binary support for macOS, Linux, and Windows.',
+          ],
+          techStack: ['Python', 'CLI', 'AsyncIO', 'YAML'],
+          repoUrl: 'https://github.com/Enoch-1Liu',
+          liveUrl: '',
+        },
+        {
+          id: 'algo-visualizer',
+          title: 'Graph & Pathfinding Studio',
+          category: 'Experiments',
+          year: '2025',
+          summary:
+            'An interactive browser sandbox for visualizing A*, Dijkstra, BFS, and maze-generation algorithms in real time.',
+          details:
+            'Designed as an educational tool to build intuition around graph traversal and heuristics. Users can draw weighted obstacles, compare algorithm step counts side-by-side, and adjust playback speed.',
+          highlights: [
+            'Interactive grid canvas with mouse and touch drawing support.',
+            'Real-time metrics comparing visited nodes and shortest path length.',
+            'Built with vanilla HTML5 Canvas for smooth 60fps animations.',
+          ],
+          techStack: ['JavaScript', 'HTML5 Canvas', 'Algorithms'],
+          repoUrl: 'https://github.com/Enoch-1Liu',
+          liveUrl: 'https://enoch-1liu.github.io',
+        },
+        {
+          id: 'snippet-vault',
+          title: 'SnippetVault',
+          category: 'Web Apps',
+          year: '2024',
+          summary:
+            'A minimalist code snippet manager with syntax highlighting, tag filtering, and one-click copy.',
+          details:
+            'A clean personal library for storing reusable shell commands, SQL queries, and boilerplate patterns. Focused on fast retrieval and clean export/import via JSON.',
+          highlights: [
+            'Instant tag and language filtering with zero backend required.',
+            'One-click clipboard copy with visual confirmation.',
+            'JSON export and import for easy backup across machines.',
+          ],
+          techStack: ['HTML', 'Tailwind CSS', 'JavaScript'],
+          repoUrl: 'https://github.com/Enoch-1Liu',
+          liveUrl: '',
+        },
+      ],
+
+      experience: [
+        {
+          period: '2025 — Present',
+          role: 'Software Developer',
+          organization: 'Independent / Open Source',
+          type: 'Experience',
+          highlights: [
+            'Designing and shipping full-stack web applications and developer utilities with a focus on performance and clean UX.',
+            'Maintaining personal open-source repositories and automating deployments with GitHub Pages and GitHub Actions.',
+          ],
+        },
+        {
+          period: '2024 — 2025',
+          role: 'Software Engineering Intern',
+          organization: 'Tech Company (Placeholder)',
+          type: 'Experience',
+          highlights: [
+            'Built reusable frontend components and REST API integrations that improved internal workflow speed.',
+            'Collaborated in agile sprints, participated in code reviews, and wrote unit tests for critical modules.',
+          ],
+        },
+        {
+          period: '2022 — 2026',
+          role: 'B.S. in Computer Science',
+          organization: 'University (Placeholder)',
+          type: 'Education',
+          highlights: [
+            'Coursework in Data Structures, Algorithms, Operating Systems, Databases, and Software Engineering.',
+            'Active member of the computer science club and hackathon participant.',
+          ],
+        },
+      ],
+    };
+
+    /* =====================================================================
+       STATE & DOM HELPERS
+    ===================================================================== */
+    let activeCategory = 'All';
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function copyToClipboard(text) {
+      // Fallback-first approach so copying works reliably inside iframes and standard browsers
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Email copied to clipboard');
+      } catch (err) {
+        showToast('Could not copy email');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    /* =====================================================================
+       RENDER FUNCTIONS (DRIVEN BY SITE_CONFIG)
+    ===================================================================== */
+    function renderPersonalInfo() {
+      const { personal } = SITE_CONFIG;
+      document.title = `${personal.name} — Portfolio`;
+
+      document.getElementById('nav-initials').textContent = personal.initials;
+      document.getElementById('nav-name').textContent = personal.name;
+      document.getElementById('hero-status').textContent = personal.availability;
+      document.getElementById('hero-name').textContent = personal.name;
+      document.getElementById('hero-role').textContent = personal.role;
+      document.getElementById('hero-tagline').textContent = personal.tagline;
+      document.getElementById('hero-github-link').href = personal.githubUrl;
+      document.getElementById('contact-email-display').textContent = personal.email;
+      document.getElementById('footer-github').href = personal.githubUrl;
+      document.getElementById('footer-copyright').innerHTML =
+        `&copy; ${new Date().getFullYear()} ${personal.name}. All rights reserved.`;
+
+      // Render Hero Code/Profile Card
+      const profileCard = document.getElementById('hero-profile-card');
+      const facts = [
+        { key: 'location', value: personal.location },
+        { key: 'focus', value: personal.focus },
+        { key: 'stack', value: personal.primaryStack },
+        { key: 'status', value: personal.availability, highlight: true },
+      ];
+
+      profileCard.innerHTML = `
+        <div class="text-zinc-400 dark:text-zinc-500">{</div>
+        ${facts
+          .map(
+            (item, idx) => `
+          <div class="pl-4 flex flex-wrap gap-x-2">
+            <span class="text-accent-600 dark:text-accent-400">"${item.key}"</span><span class="text-zinc-400">:</span>
+            <span class="${
+              item.highlight
+                ? 'text-emerald-600 dark:text-emerald-400 font-medium'
+                : 'text-zinc-800 dark:text-zinc-200'
+            }">"${item.value}"</span>${idx < facts.length - 1 ? '<span class="text-zinc-400">,</span>' : ''}
+          </div>`
+          )
+          .join('')}
+        <div class="text-zinc-400 dark:text-zinc-500">}</div>
+      `;
+
+      // Render Contact Social Links
+      const socialsEl = document.getElementById('contact-socials');
+      const socials = [
+        { label: 'GitHub', href: personal.githubUrl, external: true },
+        { label: 'LinkedIn', href: personal.linkedinUrl, external: true },
+        { label: 'Email', href: `mailto:${personal.email}`, external: false },
+      ];
+
+      socialsEl.innerHTML = socials
+        .map(
+          (s) => `
+          <a
+            href="${s.href}"
+            ${s.external ? 'target="_blank" rel="noopener noreferrer"' : ''}
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 hover:text-zinc-900 dark:hover:text-white transition-all"
+          >
+            ${s.label}
+            <svg class="w-3.5 h-3.5 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </a>
+        `
+        )
+        .join('');
+    }
+
+    function renderAboutAndSkills() {
+      const bioEl = document.getElementById('about-bio');
+      bioEl.innerHTML = SITE_CONFIG.about.map((p) => `<p>${p}</p>`).join('');
+
+      const skillsEl = document.getElementById('skills-container');
+      skillsEl.innerHTML = Object.entries(SITE_CONFIG.skills)
+        .map(
+          ([category, items]) => `
+          <div class="p-5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-900/50">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3.5">${category}</h3>
+            <div class="flex flex-wrap gap-2">
+              ${items
+                .map(
+                  (skill) => `
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/60">
+                  ${skill}
+                </span>`
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function renderProjectFilters() {
+      const categories = ['All', ...new Set(SITE_CONFIG.projects.map((p) => p.category))];
+      const container = document.getElementById('project-filters');
+
+      container.innerHTML = categories
+        .map((cat) => {
+          const isActive = cat === activeCategory;
+          return `
+            <button
+              type="button"
+              data-category="${cat}"
+              class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
+                isActive
+                  ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 shadow-sm'
+                  : 'border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+              }"
+            >
+              ${cat}
+            </button>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-category');
+          renderProjectFilters();
+          renderProjectsGrid();
+        });
+      });
+    }
+
+    function renderProjectsGrid() {
+      const grid = document.getElementById('projects-grid');
+      const filtered =
+        activeCategory === 'All'
+          ? SITE_CONFIG.projects
+          : SITE_CONFIG.projects.filter((p) => p.category === activeCategory);
+
+      grid.innerHTML = filtered
+        .map(
+          (project) => `
+          <article
+            class="group flex flex-col justify-between p-6 rounded-2xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white dark:bg-zinc-900/70 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-lg hover:shadow-zinc-200/40 dark:hover:shadow-black/40 transition-all duration-300"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs text-accent-600 dark:text-accent-400">${project.category}</span>
+                <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">${project.year}</span>
+              </div>
+
+              <h3 class="font-display text-xl font-bold text-zinc-900 dark:text-white group-hover:text-accent-600 dark:group-hover:text-accent-400 transition-colors mb-2.5">
+                ${project.title}
+              </h3>
+
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+                ${project.summary}
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                ${project.techStack
+                  .map(
+                    (tech) => `
+                  <span class="px-2.5 py-1 rounded-md font-mono text-[11px] bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+                    ${tech}
+                  </span>`
+                  )
+                  .join('')}
+              </div>
+
+              <div class="pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  data-project-id="${project.id}"
+                  class="open-modal-btn inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:text-accent-600 dark:hover:text-accent-400 transition-colors"
+                >
+                  View Details
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+
+                <div class="flex items-center gap-3 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                  ${
+                    project.repoUrl
+                      ? `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors">GitHub</a>`
+                      : ''
+                  }
+                  ${
+                    project.liveUrl
+                      ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Live</a>`
+                      : ''
+                  }
+                </div>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      grid.querySelectorAll('.open-modal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-project-id');
+          openProjectModal(id);
+        });
+      });
+    }
+
+    function renderExperience() {
+      const timeline = document.getElementById('experience-timeline');
+      timeline.innerHTML = SITE_CONFIG.experience
+        .map(
+          (item) => `
+          <div class="reveal relative pl-8 sm:pl-10">
+            <span class="absolute -left-[6.5px] top-1.5 w-3 h-3 rounded-full bg-zinc-900 dark:bg-zinc-100 ring-4 ring-zinc-50 dark:ring-[#09090b]"></span>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1.5">
+              <span class="font-mono text-xs text-accent-600 dark:text-accent-400">${item.period}</span>
+              <span class="text-xs px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 font-mono">${item.type}</span>
+            </div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-zinc-900 dark:text-white">
+              ${item.role}
+            </h3>
+            <p class="text-sm font-medium text-zinc-600 dark:text-zinc-400 mb-3">${item.organization}</p>
+            <ul class="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed list-disc pl-4">
+              ${item.highlights.map((h) => `<li>${h}</li>`).join('')}
+            </ul>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    /* =====================================================================
+       MODAL LOGIC
+    ===================================================================== */
+    function openProjectModal(projectId) {
+      const project = SITE_CONFIG.projects.find((p) => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById('modal-category').textContent = `${project.category} · ${project.year}`;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-details').textContent = project.details;
+
+      document.getElementById('modal-highlights').innerHTML = project.highlights
+        .map(
+          (h) => `
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent-500 shrink-0"></span>
+            <span>${h}</span>
+          </li>`
+        )
+        .join('');
+
+      document.getElementById('modal-tech').innerHTML = project.techStack
+        .map(
+          (t) =>
+            `<span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300">${t}</span>`
+        )
+        .join('');
+
+      const linksEl = document.getElementById('modal-links');
+      linksEl.innerHTML = `
+        ${
+          project.repoUrl
+            ? `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-medium hover:bg-zinc-800 dark:hover:bg-white transition-colors">View on GitHub</a>`
+            : ''
+        }
+        ${
+          project.liveUrl
+            ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-medium hover:border-zinc-400 dark:hover:border-zinc-500 transition-colors">Live Demo</a>`
+            : ''
+        }
+      `;
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /* =====================================================================
+       INTERACTIONS: THEME, MOBILE MENU, FORM, SCROLL REVEAL, ACTIVE NAV
+    ===================================================================== */
+    function initInteractions() {
+      // Theme Toggle
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('enoch-portfolio-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      // Mobile Menu
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        openIcon.classList.toggle('hidden', open);
+        closeIcon.classList.toggle('hidden', !open);
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        setMobileMenu(!isOpen);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      // Modal Close Events
+      document.getElementById('modal-close-btn').addEventListener('click', closeProjectModal);
+      document.getElementById('project-modal').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeProjectModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeProjectModal();
+      });
+
+      // Copy Email
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        copyToClipboard(SITE_CONFIG.enochliu2024@gmail.com);
+      });
+
+      // Contact Form (Formspree if configured, otherwise pre-filled mailto)
+      document.getElementById('contact-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const subject = form.subject.value.trim();
+        const message = form.message.value.trim();
+
+        const endpoint = SITE_CONFIG.personal.formspreeEndpoint;
+        if (endpoint) {
+          try {
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ name, email, subject, message }),
+            });
+            if (res.ok) {
+              form.reset();
+              showToast('Message sent successfully!');
+            } else {
+              showToast('Submission failed. Please try emailing directly.');
+            }
+          } catch (err) {
+            showToast('Network error. Please try emailing directly.');
+          }
+        } else {
+          const mailtoBody = `Hi ${SITE_CONFIG.personal.name},\n\n${message}\n\n— ${name} (${email})`;
+          const mailtoUrl = `mailto:${encodeURIComponent(
+            SITE_CONFIG.personal.email
+          )}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
+          window.location.href = mailtoUrl;
+          showToast('Opening your email client...');
+        }
+      });
+
+      // Scroll Reveal via IntersectionObserver
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      // Active Section Highlighting in Navbar
+      const sections = ['about', 'projects', 'experience', 'contact']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              document.querySelectorAll('.nav-link').forEach((link) => {
+                const isCurrent = link.getAttribute('data-nav-link') === id;
+                link.classList.toggle('text-zinc-900', isCurrent);
+                link.classList.toggle('dark:text-white', isCurrent);
+                link.classList.toggle('bg-zinc-100', isCurrent);
+                link.classList.toggle('dark:bg-zinc-800/80', isCurrent);
+              });
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px' }
+      );
+      sections.forEach((sec) => navObserver.observe(sec));
+    }
+
+    /* =====================================================================
+       BOOTSTRAP
+    ===================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPersonalInfo();
+      renderAboutAndSkills();
+      renderProjectFilters();
+      renderProjectsGrid();
+      renderExperience();
+      initInteractions();
+    });
+  </script>
 </body>
 </html>
