@@ -1,332 +1,613 @@
 const SITE_CONFIG = {
   personal: {
-    name: "Enoch Liu",
-    email: "enochliu2024@gmail.com",
-    linkedin: "https://www.linkedin.com/in/enoch-liu1",
-    github: "https://github.com/Enoch-1Liu",
-    formspreeEndpoint: "" // Optional: paste Formspree URL here
+    name: 'Enoch Liu',
+    initials: 'EL',
+    role: 'Mathematics, Statistics & Quantitative Modeling',
+    availability: 'Open to quantitative & research opportunities',
+    tagline:
+      'Bridging probability theory, statistical inference, and computational modeling to turn complex, noisy data into clear, interpretable insights.',
+    email: 'enochliu2024@gmail.com',
+    githubUrl: 'https://github.com/Enoch-1Liu',
+    linkedinUrl: 'https://www.linkedin.com/in/enoch-liu1',
+    formspreeEndpoint: '',
   },
+
   toolkit: [
     {
-      category: "Mathematics & Theory",
-      items: ["Linear Algebra", "Abstract Algebra", "Real Analysis", "Probability Theory", "Combinatorics", "Differential Equations"]
+      category: 'Probability & Theory',
+      symbol: 'ℙ',
+      items: [
+        'Stochastic Processes',
+        'Measure & Probability',
+        'Linear Algebra',
+        'Real Analysis',
+        'Optimization',
+      ],
     },
     {
-      category: "Statistics & Modeling",
-      items: ["Bayesian Inference", "Regression Analysis", "Time Series", "Monte Carlo Methods", "Causal Inference", "Hypothesis Testing"]
+      category: 'Statistical Inference',
+      symbol: 'θ̂',
+      items: [
+        'Bayesian Modeling',
+        'Regression & GLMs',
+        'Causal Inference',
+        'Time Series',
+        'Hypothesis Testing',
+      ],
     },
     {
-      category: "Computation & Tools",
-      items: ["Python (NumPy / SciPy / Pandas)", "R / Tidyverse", "SQL", "LaTeX", "Git & GitHub", "HTML / CSS / JS"]
-    }
+      category: 'Languages & Computing',
+      symbol: '>_',
+      items: ['R', 'Python', 'SQL', 'MATLAB', 'LaTeX', 'Git'],
+    },
+    {
+      category: 'Libraries & Tools',
+      symbol: 'λ',
+      items: [
+        'NumPy',
+        'SciPy',
+        'pandas',
+        'statsmodels',
+        'scikit-learn',
+        'PyMC / Stan',
+        'ggplot2',
+      ],
+    },
   ],
+
   projects: [
     {
-      title: "Algebra Cube",
-      category: "Algebra",
+      title: 'Algebra Cube Writeup',
+      tag: 'Algebra',
+      year: '2026',
+      summary:
+        'Mathematical exposition and PDF writeup examining algebraic structure, symmetries, and cube invariants.',
+      tools: ['Abstract Algebra', 'Group Theory', 'LaTeX', 'PDF'],
+      githubUrl: 'https://github.com/Enoch-1Liu',
+      pdfUrl: 'pdfs/algebra-cube.pdf',
+      demoUrl: '',
       featured: true,
-      summary: "Mathematical exploration and structured writeup examining the algebraic properties and symmetries of the cube.",
-      tags: ["Abstract Algebra", "Group Theory", "PDF Writeup"],
-      links: [
-        { label: "Read Writeup (PDF)", url: "pdfs/algebra-cube.pdf", external: true }
-      ]
     },
     {
-      title: "Bayesian Hierarchical Modeling",
-      category: "Statistics",
+      title: 'Bayesian Hierarchical Modeling',
+      tag: 'Bayesian',
+      year: '2026',
+      summary:
+        'Multi-level Bayesian inference pipeline using MCMC (PyMC / Stan) with partial pooling, prior sensitivity checks, and posterior predictive diagnostics.',
+      tools: ['R', 'Stan', 'PyMC', 'MCMC'],
+      githubUrl: 'https://github.com/Enoch-1Liu',
+      pdfUrl: '',
+      demoUrl: '',
       featured: true,
-      summary: "Multi-level Bayesian model using MCMC sampling to quantify uncertainty across grouped observations and compare posterior predictive checks.",
-      tags: ["Bayesian", "MCMC", "R / Python"],
-      links: [
-        { label: "GitHub Repo", url: "https://github.com/Enoch-1Liu", external: true }
-      ]
     },
     {
-      title: "Time Series Forecasting Study",
-      category: "Probability",
+      title: 'Time Series Forecasting & Volatility',
+      tag: 'Time Series',
+      year: '2025',
+      summary:
+        'Econometric workflow combining ARIMA conditional mean modeling and GARCH(1,1) volatility estimation with rolling out-of-sample cross-validation.',
+      tools: ['Python', 'statsmodels', 'ARIMA', 'GARCH'],
+      githubUrl: 'https://github.com/Enoch-1Liu',
+      pdfUrl: '',
+      demoUrl: '',
       featured: true,
-      summary: "Comparative evaluation of ARIMA, exponential smoothing, and state-space models using rolling-origin cross-validation.",
-      tags: ["Time Series", "Forecasting", "Python"],
-      links: [
-        { label: "GitHub Repo", url: "https://github.com/Enoch-1Liu", external: true }
-      ]
     },
     {
-      title: "Monte Carlo Simulation Engine",
-      category: "Probability",
+      title: 'Monte Carlo Simulation Engine',
+      tag: 'Simulation',
+      year: '2025',
+      summary:
+        'Stochastic simulation toolkit exploring Markov chains, Brownian motion, and variance-reduction techniques including antithetic and control variates.',
+      tools: ['Python', 'NumPy', 'SciPy', 'Monte Carlo'],
+      githubUrl: 'https://github.com/Enoch-1Liu',
+      pdfUrl: '',
+      demoUrl: 'https://enoch-1liu.github.io',
       featured: false,
-      summary: "Stochastic simulation framework for estimating tail probabilities, confidence intervals, and convergence rates via variance reduction.",
-      tags: ["Monte Carlo", "Simulation", "SciPy"],
-      links: [
-        { label: "GitHub Repo", url: "https://github.com/Enoch-1Liu", external: true }
-      ]
-    }
+    },
+    {
+      title: 'Causal Inference & Propensity Matching',
+      tag: 'Causal Inference',
+      year: '2024',
+      summary:
+        'Empirical observational study estimating treatment effects via propensity score matching, difference-in-differences, and HC3 robust standard errors.',
+      tools: ['R', 'tidyverse', 'GLMs', 'LaTeX'],
+      githubUrl: 'https://github.com/Enoch-1Liu',
+      pdfUrl: '',
+      demoUrl: '',
+      featured: false,
+    },
   ],
+
   timeline: [
     {
-      date: "Present",
-      title: "Mathematics & Statistics Portfolio",
-      desc: "Publishing independent writeups, statistical modeling experiments, and quantitative projects on GitHub Pages."
+      period: '2025 — Present',
+      type: 'Portfolio',
+      role: 'Mathematics & Statistics Portfolio',
+      organization: 'Enoch-1Liu.github.io — Independent Quantitative Work',
+      highlights: [
+        'Publishing formal mathematical writeups (including Algebra Cube PDF) alongside reproducible statistical code.',
+        'Building interactive probability and modeling demonstrations for GitHub Pages.',
+      ],
     },
     {
-      date: "Academic",
-      title: "Quantitative Coursework & Research",
-      desc: "Focused on probability, statistical inference, linear/abstract algebra, and applied computational modeling."
-    }
-  ]
+      period: '2022 — 2026',
+      type: 'Education',
+      role: 'Quantitative Coursework & Research',
+      organization: 'B.S. in Mathematics & Statistics (Update institution in SITE_CONFIG)',
+      highlights: [
+        'Coursework: Real Analysis, Linear Algebra, Probability Theory, Mathematical Statistics, Stochastic Processes, and Time Series Analysis.',
+        'Paired proof-based theory with statistical computing in R, Python, and LaTeX.',
+      ],
+    },
+    {
+      period: '2024 — 2025',
+      type: 'Research / Teaching',
+      role: 'Research & Problem-Solving Experience',
+      organization: 'Department of Mathematics & Statistics (Update details in SITE_CONFIG)',
+      highlights: [
+        'Supported quantitative coursework, lab sessions, and diagnostics for regression and simulation models.',
+        'Focused on uncertainty quantification, model validation, and clear technical writing.',
+      ],
+    },
+  ],
 };
 
-// Theme toggle
-function initTheme() {
-  const saved = localStorage.getItem("theme");
-  if (saved) document.documentElement.setAttribute("data-theme", saved);
-  const btn = document.getElementById("theme-toggle");
-  if (!btn) return;
-  const syncLabel = () => {
-    const dark = document.documentElement.getAttribute("data-theme") === "dark";
-    btn.textContent = dark ? "Light" : "Dark";
-  };
-  syncLabel();
-  btn.addEventListener("click", () => {
-    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
-    syncLabel();
-  });
+const DISTRIBUTIONS = {
+  normal: {
+    filename: 'normal_density.R',
+    formula: 'f(x) = (σ√2π)⁻¹ exp(−½((x−μ)/σ)²)',
+    path: 'M 24 112 C 72 111, 102 96, 126 60 C 148 26, 164 16, 180 16 C 196 16, 212 26, 234 60 C 258 96, 288 111, 336 112',
+    fill: 'M 24 112 C 72 111, 102 96, 126 60 C 148 26, 164 16, 180 16 C 196 16, 212 26, 234 60 C 258 96, 288 111, 336 112 Z',
+    mu: '0.00',
+    sigma: '1.00',
+    r2: '0.94',
+  },
+  skewed: {
+    filename: 'lognormal_pdf.R',
+    formula: 'f(x) = (xσ√2π)⁻¹ exp(−(ln x−μ)² / 2σ²)',
+    path: 'M 24 112 C 48 112, 66 96, 86 44 C 102 10, 124 18, 152 48 C 192 92, 248 109, 336 112',
+    fill: 'M 24 112 C 48 112, 66 96, 86 44 C 102 10, 124 18, 152 48 C 192 92, 248 109, 336 112 Z',
+    mu: '1.65',
+    sigma: '1.31',
+    r2: '0.91',
+  },
+  bimodal: {
+    filename: 'gaussian_mixture.R',
+    formula: 'f(x) = π₁·N(μ₁, σ₁²) + π₂·N(μ₂, σ₂²)',
+    path: 'M 24 112 C 62 110, 86 64, 114 28 C 138 0, 160 72, 180 76 C 200 72, 222 10, 246 34 C 274 68, 298 110, 336 112',
+    fill: 'M 24 112 C 62 110, 86 64, 114 28 C 138 0, 160 72, 180 76 C 200 72, 222 10, 246 34 C 274 68, 298 110, 336 112 Z',
+    mu: '0.42',
+    sigma: '1.84',
+    r2: '0.96',
+  },
+};
+
+let activeTag = 'All';
+let toastTimer = null;
+
+function showToast(message) {
+  try {
+    const toast = document.getElementById('toast');
+    const msg = document.getElementById('toast-message');
+    if (!toast || !msg) return;
+    msg.textContent = message;
+    toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toast.classList.remove('opacity-100', 'translate-y-0');
+    }, 2800);
+  } catch (e) {}
 }
 
-// Render Toolkit
+function copyEmailFallback(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('Email copied to clipboard')).catch(() => {});
+  }
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  try {
+    document.execCommand('copy');
+    showToast('Email copied to clipboard');
+  } catch (e) {
+    showToast('Could not copy email');
+  } finally {
+    document.body.removeChild(textarea);
+  }
+}
+
 function renderToolkit() {
-  const el = document.getElementById("toolkit-grid");
-  if (!el) return;
-  el.innerHTML = SITE_CONFIG.toolkit.map(group => `
-    <div class="card toolkit-card">
-      <h3>${group.category}</h3>
-      <div class="tag-list">
-        ${group.items.map(i => `<span class="tag">${i}</span>`).join("")}
-      </div>
-    </div>
-  `).join("");
-}
-
-// Render Projects (supports featured-only mode on index.html)
-function renderProjects(filter = "All", featuredOnly = false) {
-  const el = document.getElementById("projects-grid");
-  if (!el) return;
-  const items = SITE_CONFIG.projects.filter(p => {
-    if (featuredOnly && !p.featured) return false;
-    return filter === "All" || p.category === filter;
-  });
-  el.innerHTML = items.map(p => `
-    <article class="card project-card">
-      <div>
-        <h3>${p.title}</h3>
-        <p>${p.summary}</p>
-        <div class="project-meta">
-          ${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+  const grid = document.getElementById('toolkit-grid');
+  if (!grid) return;
+  grid.innerHTML = SITE_CONFIG.toolkit
+    .map(
+      (group) => `
+      <div class="p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-slate-900/75 backdrop-blur-sm">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-mono text-sm font-bold">${group.symbol}</span>
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">${group.category}</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${group.items
+            .map(
+              (item) =>
+                `<span class="px-3 py-1.5 rounded-lg font-mono text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70">${item}</span>`
+            )
+            .join('')}
         </div>
       </div>
-      <div class="project-links">
-        ${p.links.map(l => `<a href="${l.url}" ${l.external ? 'target="_blank" rel="noopener noreferrer"' : ""}>${l.label} →</a>`).join("")}
-      </div>
-    </article>
-  `).join("");
+    `
+    )
+    .join('');
 }
 
-function initProjectFilters() {
-  const bar = document.getElementById("filter-bar");
-  const grid = document.getElementById("projects-grid");
-  if (!bar || !grid) return;
-  const featuredOnly = grid.dataset.featured === "true";
-  const categories = ["All", ...new Set(SITE_CONFIG.projects.map(p => p.category))];
-  bar.innerHTML = categories.map((c, idx) =>
-    `<button class="filter-btn ${idx === 0 ? "active" : ""}" data-filter="${c}">${c}</button>`
-  ).join("");
-  bar.addEventListener("click", e => {
-    const btn = e.target.closest(".filter-btn");
-    if (!btn) return;
-    bar.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderProjects(btn.dataset.filter, featuredOnly);
+function renderProjectFilters() {
+  const container = document.getElementById('project-filters');
+  if (!container) return;
+  const tags = ['All', ...new Set(SITE_CONFIG.projects.map((p) => p.tag))];
+  container.innerHTML = tags
+    .map((tag) => {
+      const isActive = tag === activeTag;
+      return `
+        <button
+          type="button"
+          data-tag="${tag}"
+          class="project-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
+            isActive
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : 'border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/85 text-slate-600 dark:text-slate-300 hover:border-indigo-400 dark:hover:border-indigo-500'
+          }"
+        >
+          ${tag}
+        </button>
+      `;
+    })
+    .join('');
+
+  container.querySelectorAll('.project-filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTag = btn.getAttribute('data-tag');
+      renderProjectFilters();
+      renderProjects();
+    });
   });
-  renderProjects("All", featuredOnly);
 }
 
-// Render Timeline
+function renderProjects() {
+  const grid = document.getElementById('projects-grid');
+  if (!grid) return;
+  const featuredOnly = grid.dataset.featured === 'true';
+
+  const filtered = SITE_CONFIG.projects.filter((p) => {
+    if (featuredOnly && activeTag === 'All' && !p.featured) return false;
+    return activeTag === 'All' || p.tag === activeTag;
+  });
+
+  grid.innerHTML = filtered
+    .map(
+      (project) => `
+      <article class="flex flex-col justify-between p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-slate-900/75 hover:border-indigo-400/60 dark:hover:border-indigo-500/60 hover:shadow-lg hover:shadow-slate-200/40 dark:hover:shadow-black/40 transition-all backdrop-blur-sm">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">${project.tag}</span>
+            <span class="font-mono text-xs text-slate-400 dark:text-slate-500">${project.year}</span>
+          </div>
+          <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2.5">${project.title}</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">${project.summary}</p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-wrap gap-1.5">
+            ${project.tools
+              .map(
+                (t) =>
+                  `<span class="px-2.5 py-1 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`
+              )
+              .join('')}
+          </div>
+
+          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-wrap items-center gap-2.5">
+            ${
+              project.pdfUrl
+                ? `<a
+                    href="${project.pdfUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors"
+                  >
+                    PDF Writeup
+                  </a>`
+                : ''
+            }
+            <a
+              href="${project.githubUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold hover:bg-slate-800 dark:hover:bg-white transition-colors"
+            >
+              GitHub
+            </a>
+            ${
+              project.demoUrl
+                ? `<a
+                    href="${project.demoUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors"
+                  >
+                    Demo
+                  </a>`
+                : ''
+            }
+          </div>
+        </div>
+      </article>
+    `
+    )
+    .join('');
+}
+
 function renderTimeline() {
-  const el = document.getElementById("timeline");
-  if (!el) return;
-  el.innerHTML = SITE_CONFIG.timeline.map(item => `
-    <div class="timeline-item">
-      <div class="timeline-date">${item.date}</div>
-      <h3>${item.title}</h3>
-      <p>${item.desc}</p>
-    </div>
-  `).join("");
+  const container = document.getElementById('experience-timeline');
+  if (!container) return;
+  container.innerHTML = SITE_CONFIG.timeline
+    .map(
+      (item) => `
+      <div class="timeline-entry">
+        <span class="timeline-dot" aria-hidden="true"></span>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1.5">
+          <span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">${item.period}</span>
+          <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">${item.type}</span>
+        </div>
+        <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">${item.role}</h3>
+        <p class="text-sm font-medium text-slate-600 dark:text-slate-400 mb-3">${item.organization}</p>
+        <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed list-disc pl-4">
+          ${item.highlights.map((h) => `<li>${h}</li>`).join('')}
+        </ul>
+      </div>
+    `
+    )
+    .join('');
 }
 
-// Interactive Distribution Plot
-function initDistPlot() {
-  const svg = document.getElementById("dist-svg");
-  if (!svg) return;
-  const specs = {
-    normal: {
-      title: "N(μ = 0, σ² = 1)",
-      mu: "0.00", sigma: "1.00", skew: "0.00",
-      fn: x => Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI)
-    },
-    skewed: {
-      title: "Gamma(k = 2.5, θ = 1)",
-      mu: "2.50", sigma: "1.58", skew: "1.26",
-      fn: x => {
-        const u = x + 3.5;
-        if (u <= 0) return 0;
-        return 0.22 * Math.pow(u, 1.5) * Math.exp(-u / 1.15);
-      }
-    },
-    bimodal: {
-      title: "0.5 N(−1.6, 0.7) + 0.5 N(1.6, 0.7)",
-      mu: "0.00", sigma: "1.75", skew: "0.00",
-      fn: x => {
-        const g = (v, m, s) => Math.exp(-0.5 * Math.pow((v - m) / s, 2)) / (s * Math.sqrt(2 * Math.PI));
-        return 0.5 * g(x, -1.6, 0.7) + 0.5 * g(x, 1.6, 0.7);
-      }
-    }
-  };
-
-  function draw(key) {
-    const s = specs[key];
-    document.getElementById("dist-title").textContent = s.title;
-    document.getElementById("stat-mu").textContent = s.mu;
-    document.getElementById("stat-sigma").textContent = s.sigma;
-    document.getElementById("stat-skew").textContent = s.skew;
-
-    const w = 360, h = 150, pad = 16;
-    const pts = [];
-    for (let i = 0; i <= 120; i++) {
-      const x = -4 + (8 * i) / 120;
-      const y = s.fn(x);
-      pts.push({ x, y });
-    }
-    const maxY = Math.max(...pts.map(p => p.y), 0.01);
-    const toX = x => pad + ((x + 4) / 8) * (w - pad * 2);
-    const toY = y => h - pad - (y / maxY) * (h - pad * 2);
-
-    const line = pts.map((p, i) => `${i === 0 ? "M" : "L"}${toX(p.x).toFixed(1)},${toY(p.y).toFixed(1)}`).join(" ");
-    const area = `${line} L${toX(4).toFixed(1)},${(h - pad).toFixed(1)} L${toX(-4).toFixed(1)},${(h - pad).toFixed(1)} Z`;
-
-    svg.innerHTML = `
-      <defs>
-        <linearGradient id="distGrad" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.32"/>
-          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.02"/>
-        </linearGradient>
-      </defs>
-      <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="var(--border)" stroke-width="1"/>
-      <path d="${area}" fill="url(#distGrad)"/>
-      <path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
-    `;
+function initControls() {
+  const themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('enoch-portfolio-theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    });
   }
 
-  document.querySelectorAll(".dist-tab").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".dist-tab").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      draw(btn.dataset.dist);
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const openIcon = document.getElementById('menu-icon-open');
+  const closeIcon = document.getElementById('menu-icon-close');
+  if (mobileBtn && mobileMenu) {
+    const setOpen = (open) => {
+      mobileMenu.classList.toggle('hidden', !open);
+      if (openIcon) openIcon.classList.toggle('hidden', open);
+      if (closeIcon) closeIcon.classList.toggle('hidden', !open);
+      mobileBtn.setAttribute('aria-expanded', String(open));
+    };
+    mobileBtn.addEventListener('click', () => setOpen(mobileMenu.classList.contains('hidden')));
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+  }
+
+  document.querySelectorAll('.dist-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-dist');
+      const d = DISTRIBUTIONS[key];
+      if (!d) return;
+
+      document.querySelectorAll('.dist-btn').forEach((b) => {
+        const active = b === btn;
+        b.className = active
+          ? 'dist-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all'
+          : 'dist-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+      });
+
+      const fn = document.getElementById('dist-filename');
+      const fm = document.getElementById('dist-formula');
+      const stroke = document.getElementById('dist-stroke-path');
+      const fill = document.getElementById('dist-fill-path');
+      const mu = document.getElementById('stat-mu');
+      const sigma = document.getElementById('stat-sigma');
+      const r2 = document.getElementById('stat-r2');
+
+      if (fn) fn.textContent = d.filename;
+      if (fm) fm.textContent = d.formula;
+      if (stroke) stroke.setAttribute('d', d.path);
+      if (fill) fill.setAttribute('d', d.fill);
+      if (mu) mu.textContent = d.mu;
+      if (sigma) sigma.textContent = d.sigma;
+      if (r2) r2.textContent = d.r2;
     });
   });
-  draw("normal");
-}
 
-// Copy Email & Contact Form
-function initContact() {
-  const copyBtn = document.getElementById("copy-email");
+  const copyBtn = document.getElementById('copy-email-btn');
   if (copyBtn) {
-    copyBtn.addEventListener("click", () => {
-      navigator.clipboard?.writeText(SITE_CONFIG.personal.email);
-      copyBtn.textContent = "Copied!";
-      setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
+    copyBtn.addEventListener('click', () => copyEmailFallback(SITE_CONFIG.personal.email));
+  }
+
+  const form = document.getElementById('contact-form');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const subject = form.subject.value.trim();
+      const message = form.message.value.trim();
+      const endpoint = SITE_CONFIG.personal.formspreeEndpoint;
+
+      if (endpoint) {
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ name, email, subject, message }),
+          });
+          if (res.ok) {
+            form.reset();
+            showToast('Message sent successfully!');
+          } else {
+            showToast('Submission failed. Please email directly.');
+          }
+        } catch (err) {
+          showToast('Network error. Please email directly.');
+        }
+      } else {
+        const body = `Hi ${SITE_CONFIG.personal.name},\n\n${message}\n\n— ${name} (${email})`;
+        window.location.href = `mailto:${encodeURIComponent(
+          SITE_CONFIG.personal.email
+        )}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        showToast('Opening your email client...');
+      }
     });
   }
-  const form = document.getElementById("contact-form");
-  if (!form) return;
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const name = form.name.value.trim();
-    const email = form.email.value.trim();
-    const msg = form.message.value.trim();
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-    const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
-    window.location.href = `mailto:${SITE_CONFIG.personal.email}?subject=${subject}&body=${body}`;
-  });
 }
 
-// Subtle Math Canvas Background
-function initMathCanvas() {
-  const canvas = document.getElementById("math-canvas");
+function initMathBackground() {
+  const canvas = document.getElementById('math-bg-canvas');
   if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const symbols = ["∑", "∫", "π", "σ", "μ", "λ", "∇", "∂", "∞", "≈"];
-  let w, h, particles = [];
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let time = 0;
+
+  const symbols = ['∑', '∫', 'π', 'σ', 'μ', 'λ', '∇', '∂', '∞', '≈'];
+  const particles = Array.from({ length: 20 }, (_, i) => ({
+    x: Math.random(),
+    y: Math.random(),
+    vx: (Math.random() - 0.5) * 0.00016,
+    vy: -0.00007 - Math.random() * 0.00014,
+    char: symbols[i % symbols.length],
+    size: 13 + Math.random() * 13,
+    alpha: 0.07 + Math.random() * 0.09,
+  }));
+
+  const nodes = Array.from({ length: 16 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    vx: (Math.random() - 0.5) * 0.00014,
+    vy: (Math.random() - 0.5) * 0.00014,
+  }));
 
   function resize() {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-  }
-
-  function init() {
-    resize();
-    particles = Array.from({ length: 24 }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.25,
-      vy: (Math.random() - 0.5) * 0.25,
-      sym: symbols[Math.floor(Math.random() * symbols.length)],
-      size: 13 + Math.random() * 14
-    }));
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   function draw() {
-    const dark = document.documentElement.getAttribute("data-theme") === "dark";
-    ctx.clearRect(0, 0, w, h);
+    const isDark = document.documentElement.classList.contains('dark');
+    ctx.clearRect(0, 0, width, height);
 
-    // Subtle grid
-    ctx.strokeStyle = dark ? "rgba(148,163,184,0.06)" : "rgba(15,23,42,0.045)";
+    const gridColor = isDark ? 'rgba(148, 163, 184, 0.045)' : 'rgba(15, 23, 42, 0.04)';
+    const curveColor = isDark ? 'rgba(129, 140, 248, 0.14)' : 'rgba(79, 70, 229, 0.10)';
+    const nodeColor = isDark ? 'rgba(52, 211, 153, 0.18)' : 'rgba(5, 150, 105, 0.14)';
+    const symbolRgb = isDark ? '148, 163, 184' : '51, 65, 85';
+
+    const step = 64;
+    ctx.strokeStyle = gridColor;
     ctx.lineWidth = 1;
-    const step = 48;
-    for (let x = 0; x < w; x += step) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    ctx.beginPath();
+    for (let x = 0; x <= width; x += step) {
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, height);
     }
-    for (let y = 0; y < h; y += step) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    for (let y = 0; y <= height; y += step) {
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
     }
+    ctx.stroke();
 
-    // Floating math symbols
-    ctx.fillStyle = dark ? "rgba(129,140,248,0.16)" : "rgba(79,70,229,0.11)";
-    particles.forEach(p => {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < -20) p.x = w + 20;
-      if (p.x > w + 20) p.x = -20;
-      if (p.y < -20) p.y = h + 20;
-      if (p.y > h + 20) p.y = -20;
-      ctx.font = `${p.size}px ui-monospace, monospace`;
-      ctx.fillText(p.sym, p.x, p.y);
+    ctx.strokeStyle = curveColor;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    const mu = width * (0.5 + 0.18 * Math.sin(time * 0.00025));
+    const sigma = Math.max(width * 0.14, 140);
+    const baseline = height * 0.8;
+    const amp = Math.min(height * 0.28, 210);
+    for (let x = 0; x <= width; x += 6) {
+      const z = (x - mu) / sigma;
+      const y = baseline - amp * Math.exp(-0.5 * z * z);
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    nodes.forEach((n) => {
+      n.x = (n.x + n.vx + 1) % 1;
+      n.y = (n.y + n.vy + 1) % 1;
+    });
+    ctx.strokeStyle = isDark ? 'rgba(99, 102, 241, 0.06)' : 'rgba(79, 70, 229, 0.05)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = (nodes[i].x - nodes[j].x) * width;
+        const dy = (nodes[i].y - nodes[j].y) * height;
+        if (dx * dx + dy * dy < 150 * 150) {
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x * width, nodes[i].y * height);
+          ctx.lineTo(nodes[j].x * width, nodes[j].y * height);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.fillStyle = nodeColor;
+    nodes.forEach((n) => {
+      ctx.beginPath();
+      ctx.arc(n.x * width, n.y * height, 2.2, 0, Math.PI * 2);
+      ctx.fill();
     });
 
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    particles.forEach((p) => {
+      p.x = (p.x + p.vx + 1) % 1;
+      p.y = (p.y + p.vy + 1) % 1;
+      ctx.font = `${p.size}px "JetBrains Mono", monospace`;
+      ctx.fillStyle = `rgba(${symbolRgb}, ${isDark ? p.alpha : p.alpha * 0.85})`;
+      ctx.fillText(p.char, p.x * width, p.y * height);
+    });
+
+    time += 16;
     requestAnimationFrame(draw);
   }
 
-  window.addEventListener("resize", resize);
-  init();
-  draw();
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(draw);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  try { initTheme(); } catch {}
-  try { renderToolkit(); } catch {}
-  try { initProjectFilters(); } catch {}
-  try { renderTimeline(); } catch {}
-  try { initDistPlot(); } catch {}
-  try { initContact(); } catch {}
-  try { initMathCanvas(); } catch {}
+document.addEventListener('DOMContentLoaded', () => {
+  try { renderToolkit(); } catch (e) { console.error('Toolkit render error:', e); }
+  try { renderProjectFilters(); } catch (e) { console.error('Filter render error:', e); }
+  try { renderProjects(); } catch (e) { console.error('Projects render error:', e); }
+  try { renderTimeline(); } catch (e) { console.error('Timeline render error:', e); }
+  try { initControls(); } catch (e) { console.error('Controls init error:', e); }
+  try { initMathBackground(); } catch (e) { console.error('Canvas init error:', e); }
+
+  try {
+    const footer = document.getElementById('footer-copyright');
+    if (footer) {
+      footer.innerHTML = `© ${new Date().getFullYear()} ${SITE_CONFIG.personal.name}. All rights reserved.`;
+    }
+  } catch (e) {}
 });
