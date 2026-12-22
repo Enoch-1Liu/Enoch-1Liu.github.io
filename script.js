@@ -359,8 +359,8 @@ function renderTimeline() {
   container.innerHTML = SITE_CONFIG.timeline
     .map(
       (item) => `
-      <div class="timeline-entry">
-        <span class="timeline-dot" aria-hidden="true"></span>
+      <div class="relative pl-8 sm:pl-10">
+        <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-indigo-600 dark:bg-indigo-400 ring-4 ring-slate-100 dark:ring-slate-950"></span>
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1.5">
           <span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">${item.period}</span>
           <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">${item.type}</span>
