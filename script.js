@@ -311,10 +311,20 @@ function showToast(message) {
   } catch (e) {}
 }
 
+let toastTimer = null; // add near top with activeDistKey & activeTag
+
 function copyEmailFallback(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => showToast('Email copied to clipboard')).catch(() => {});
+    navigator.clipboard.writeText(text).then(
+      () => showToast('Email copied to clipboard'),
+      () => execCopyFallback(text)
+    );
+    return;
   }
+  execCopyFallback(text);
+}
+
+function execCopyFallback(text) {
   const textarea = document.createElement('textarea');
   textarea.value = text;
   textarea.setAttribute('readonly', '');
@@ -514,36 +524,7 @@ function initControls() {
     });
   }
 
-  document.querySelectorAll('.dist-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.getAttribute('data-dist');
-      const d = DISTRIBUTIONS[key];
-      if (!d) return;
-
-      document.querySelectorAll('.dist-btn').forEach((b) => {
-        const active = b === btn;
-        b.className = active
-          ? 'dist-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all'
-          : 'dist-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
-      });
-
-      const fn = document.getElementById('dist-filename');
-      const fm = document.getElementById('dist-formula');
-      const stroke = document.getElementById('dist-stroke-path');
-      const fill = document.getElementById('dist-fill-path');
-      const mu = document.getElementById('stat-mu');
-      const sigma = document.getElementById('stat-sigma');
-      const r2 = document.getElementById('stat-r2');
-
-      if (fn) fn.textContent = d.filename;
-      if (fm) fm.textContent = d.formula;
-      if (stroke) stroke.setAttribute('d', d.path);
-      if (fill) fill.setAttribute('d', d.fill);
-      if (mu) mu.textContent = d.mu;
-      if (sigma) sigma.textContent = d.sigma;
-      if (r2) r2.textContent = d.r2;
-    });
-  });
+  initDistributionControls();
 
   const copyBtn = document.getElementById('copy-email-btn');
   if (copyBtn) {
