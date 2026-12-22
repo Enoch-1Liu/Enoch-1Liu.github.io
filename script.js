@@ -193,6 +193,8 @@ const DISTRIBUTIONS = {
 };
 
 let activeDistKey = 'normal';
+let activeTag = 'All';
+let toastTimer = null;
 
 function updateDistributionPlot() {
   const d = DISTRIBUTIONS[activeDistKey] || DISTRIBUTIONS.normal;
