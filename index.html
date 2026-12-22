@@ -393,9 +393,13 @@
             <div class="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 flex items-center justify-between gap-3">
               <div class="min-w-0">
                 <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Direct Email</p>
-                <p id="contact-email-display" class="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
-                  enoch.liu@example.com
-                </p>
+                <a
+                  id="contact-email-display"
+                  href="mailto:enochliu2024@gmail.com"
+                  class="text-sm font-medium text-zinc-900 dark:text-zinc-100 hover:text-accent-600 dark:hover:text-accent-400 truncate block transition-colors"
+                >
+                  enochliu2024@gmail.com
+                </a>
               </div>
               <button
                 id="copy-email-btn"
@@ -614,9 +618,9 @@
         location: 'United States',
         focus: 'Full-Stack Web & Systems',
         primaryStack: 'TypeScript, Python, React, Node.js',
-        email: 'enoch.liu@example.com', // Replace with your real email address
+        email: 'enochliu2024@gmail.com',
         githubUrl: 'https://github.com/Enoch-1Liu',
-        linkedinUrl: 'https://linkedin.com/in/your-handle', // Replace with your LinkedIn URL
+        linkedinUrl: 'https://www.linkedin.com/in/enoch-liu1',
         /**
          * OPTIONAL: Zero-backend Contact Form on GitHub Pages via Formspree
          * 1. Create a free form at https://formspree.io
@@ -802,7 +806,9 @@
       document.getElementById('hero-role').textContent = personal.role;
       document.getElementById('hero-tagline').textContent = personal.tagline;
       document.getElementById('hero-github-link').href = personal.githubUrl;
-      document.getElementById('contact-email-display').textContent = personal.email;
+      const contactEmailDisplay = document.getElementById('contact-email-display');
+      contactEmailDisplay.textContent = personal.email;
+      contactEmailDisplay.href = `mailto:${personal.email}`;
       document.getElementById('footer-github').href = personal.githubUrl;
       document.getElementById('footer-copyright').innerHTML =
         `&copy; ${new Date().getFullYear()} ${personal.name}. All rights reserved.`;
@@ -1121,7 +1127,7 @@
 
       // Copy Email
       document.getElementById('copy-email-btn').addEventListener('click', () => {
-        copyToClipboard(SITE_CONFIG.enochliu2024@gmail.com);
+        copyToClipboard(SITE_CONFIG.personal.email);
       });
 
       // Contact Form (Formspree if configured, otherwise pre-filled mailto)
