@@ -1,164 +1,327 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Enoch Liu — Mathematics & Statistics</title>
+  <title>Enoch Liu — Mathematics, Statistics & Quantitative Modeling</title>
+  <meta name="description" content="Personal portfolio of Enoch Liu — Mathematics, Statistics, Probability, and Quantitative Modeling." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('enoch-portfolio-theme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else if (stored === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          if (!prefersLight) document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
   <link rel="stylesheet" href="style.css" />
   <script src="script.js" defer></script>
 </head>
-<body>
-  <canvas id="math-canvas" aria-hidden="true"></canvas>
 
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html"><span>∑</span> Enoch Liu</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#toolkit">Toolkit</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="#timeline">Timeline</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><button id="theme-toggle" class="theme-btn" type="button">Dark</button></li>
-      </ul>
+<body class="relative bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-indigo-400 transition-colors duration-300 overflow-x-hidden">
+  <canvas id="math-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-95" aria-hidden="true"></canvas>
+
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#070b14]/80 backdrop-blur-md transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="group flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500" aria-label="Back to top">
+        <span id="nav-initials" class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-indigo-500 text-white font-display font-bold text-sm flex items-center justify-center tracking-tight shadow-sm group-hover:scale-105 transition-transform">EL</span>
+        <span id="nav-name" class="font-display font-bold text-base tracking-tight text-slate-900 dark:text-white">Enoch Liu</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1" aria-label="Primary navigation">
+        <a href="#about" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors">About</a>
+        <a href="#toolkit" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors">Toolkit</a>
+        <a href="projects.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors">Projects</a>
+        <a href="#timeline" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors">Timeline</a>
+        <a href="#contact" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:border-indigo-400 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all" aria-label="Toggle color theme" title="Toggle Light / Dark Mode">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300" aria-label="Open navigation menu" aria-expanded="false">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#070b14]/95 backdrop-blur-lg">
+      <nav class="px-4 py-4 flex flex-col gap-1" aria-label="Mobile navigation">
+        <a href="#about" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80">About</a>
+        <a href="#toolkit" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80">Toolkit</a>
+        <a href="projects.html" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80">Projects</a>
+        <a href="#timeline" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80">Timeline</a>
+        <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80">Contact</a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Mathematics · Statistics · Modeling</span>
-          <h1>Turning structure & uncertainty into clear insight.</h1>
-          <p class="lead">
-            I'm Enoch Liu. I explore pure and applied mathematics, statistical inference, and quantitative modeling—sharing writeups, code, and interactive experiments.
-          </p>
-          <div class="cta-row">
-            <a href="projects.html" class="btn btn-primary">Explore Projects</a>
-            <a href="pdfs/algebra-cube.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Algebra Cube PDF</a>
-          </div>
-        </div>
+  <main id="top" class="relative z-10 pt-16">
+    <section class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="hero-glow absolute -top-24 -right-24 w-[440px] h-[440px] rounded-full bg-gradient-to-tr from-indigo-500/20 via-teal-400/15 to-emerald-500/15 blur-3xl"></div>
+        <div class="hero-glow absolute top-1/2 -left-32 w-[360px] h-[360px] rounded-full bg-gradient-to-br from-emerald-400/15 via-indigo-400/10 to-transparent blur-3xl" style="animation-delay: -6s;"></div>
+      </div>
 
-        <aside class="dist-card" aria-label="Interactive probability distribution">
-          <div class="dist-header">
-            <span id="dist-title" class="dist-title">N(μ = 0, σ² = 1)</span>
-            <div class="dist-tabs">
-              <button class="dist-tab active" data-dist="normal" type="button">Normal</button>
-              <button class="dist-tab" data-dist="skewed" type="button">Skewed</button>
-              <button class="dist-tab" data-dist="bimodal" type="button">Bimodal</button>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/85 shadow-sm">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <span id="hero-status" class="font-mono text-xs font-medium text-slate-700 dark:text-slate-300">Open to quantitative & research opportunities</span>
+            </div>
+
+            <div class="space-y-4">
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+                Hi, I'm <span id="hero-name" class="bg-gradient-to-r from-indigo-600 via-teal-600 to-emerald-600 dark:from-indigo-300 dark:via-teal-300 dark:to-emerald-300 bg-clip-text text-transparent">Enoch Liu</span>.
+              </h1>
+              <p id="hero-role" class="font-display text-xl sm:text-2xl font-semibold text-slate-700 dark:text-slate-200">Mathematics, Statistics & Quantitative Modeling</p>
+              <p id="hero-tagline" class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
+                Bridging probability theory, statistical inference, and computational modeling to turn complex, noisy data into clear, interpretable insights.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a href="projects.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm shadow-indigo-500/20 transition-all">
+                View Projects
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+              </a>
+              <a href="pdfs/algebra-cube.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-800 dark:text-slate-100 hover:border-indigo-400 dark:hover:border-indigo-500 text-sm font-semibold transition-all">
+                Algebra Cube PDF
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-5 pt-2 text-sm font-medium text-slate-600 dark:text-slate-400">
+              <a href="https://github.com/Enoch-1Liu" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">GitHub</a>
+              <a href="https://www.linkedin.com/in/enoch-liu1" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">LinkedIn</a>
+              <a href="mailto:enochliu2024@gmail.com" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Email</a>
             </div>
           </div>
-          <svg id="dist-svg" class="dist-svg" viewBox="0 0 360 150"></svg>
-          <div class="dist-stats">
-            <div><div class="dist-stat-label">Mean (μ)</div><strong id="stat-mu">0.00</strong></div>
-            <div><div class="dist-stat-label">Std Dev (σ)</div><strong id="stat-sigma">1.00</strong></div>
-            <div><div class="dist-stat-label">Skewness</div><strong id="stat-skew">0.00</strong></div>
-          </div>
-        </aside>
-      </div>
-    </section>
 
-    <section id="about">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>About</h2>
-            <p>A brief snapshot of what I study and build.</p>
-          </div>
-        </div>
-        <div class="card">
-          <p>
-            My work sits at the intersection of mathematical reasoning and statistical computation. Whether analyzing algebraic symmetries or building stochastic simulations, I focus on clear derivations, reproducible code, and intuitive visualizations.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="toolkit">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>Mathematical & Statistical Toolkit</h2>
-            <p>Core areas, modeling methods, and computational tools.</p>
-          </div>
-        </div>
-        <div id="toolkit-grid" class="toolkit-grid"></div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>Featured Projects</h2>
-            <p>Selected mathematical writeups and statistical modeling work.</p>
-          </div>
-          <a href="projects.html" class="btn btn-secondary">View All Projects →</a>
-        </div>
-        <div id="filter-bar" class="filter-bar"></div>
-        <div id="projects-grid" class="projects-grid" data-featured="true"></div>
-      </div>
-    </section>
-
-    <section id="timeline">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>Timeline</h2>
-            <p>Academic and project milestones.</p>
-          </div>
-        </div>
-        <div id="timeline" class="timeline"></div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>Contact</h2>
-            <p>Feel free to reach out about math, statistics, or collaborations.</p>
-          </div>
-        </div>
-        <div class="contact-grid">
-          <div class="card">
-            <h3>Direct Links</h3>
-            <div class="contact-links">
-              <div class="contact-link">
-                <a href="mailto:enochliu2024@gmail.com" style="color:inherit;text-decoration:none;">enochliu2024@gmail.com</a>
-                <button id="copy-email" class="theme-btn" type="button">Copy</button>
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/85 shadow-xl shadow-slate-200/50 dark:shadow-black/50 overflow-hidden backdrop-blur-sm">
+              <div class="px-4 py-3 border-b border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between bg-slate-50/80 dark:bg-slate-950/60">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                </div>
+                <span id="dist-filename" class="font-mono text-xs text-slate-500 dark:text-slate-400">normal_density.R</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">PDF</span>
               </div>
-              <a class="contact-link" href="https://www.linkedin.com/in/enoch-liu1" target="_blank" rel="noopener noreferrer">
-                LinkedIn <span>linkedin.com/in/enoch-liu1 →</span>
-              </a>
-              <a class="contact-link" href="https://github.com/Enoch-1Liu" target="_blank" rel="noopener noreferrer">
-                GitHub <span>github.com/Enoch-1Liu →</span>
-              </a>
+
+              <div class="px-5 pt-4 flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Distribution</span>
+                <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700/60">
+                  <button type="button" data-dist="normal" class="dist-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all">Normal</button>
+                  <button type="button" data-dist="skewed" class="dist-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Skewed</button>
+                  <button type="button" data-dist="bimodal" class="dist-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Bimodal</button>
+                </div>
+              </div>
+
+              <div class="px-5 pt-3 pb-2">
+                <div id="dist-formula" class="font-mono text-[11px] text-slate-500 dark:text-slate-400 mb-2 truncate">f(x) = (σ√2π)⁻¹ exp(−½((x−μ)/σ)²)</div>
+                <svg viewBox="0 0 360 135" class="w-full h-32 overflow-visible" aria-label="Interactive probability density curve">
+                  <defs>
+                    <linearGradient id="pdfFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.34" />
+                      <stop offset="100%" stop-color="#10b981" stop-opacity="0.03" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="16" y1="112" x2="344" y2="112" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1.2" />
+                  <line x1="180" y1="16" x2="180" y2="112" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1" stroke-dasharray="3 3" />
+                  <path id="dist-fill-path" class="dist-transition" d="M 24 112 C 72 111, 102 96, 126 60 C 148 26, 164 16, 180 16 C 196 16, 212 26, 234 60 C 258 96, 288 111, 336 112 Z" fill="url(#pdfFill)" />
+                  <path id="dist-stroke-path" class="dist-transition" d="M 24 112 C 72 111, 102 96, 126 60 C 148 26, 164 16, 180 16 C 196 16, 212 26, 234 60 C 258 96, 288 111, 336 112" fill="none" stroke="#6366f1" stroke-width="2.4" stroke-linecap="round" />
+                  <text x="112" y="128" text-anchor="middle" class="fill-slate-400 font-mono text-[9px]">−1σ</text>
+                  <text x="180" y="128" text-anchor="middle" class="fill-indigo-600 dark:fill-indigo-400 font-mono text-[9px] font-semibold">μ</text>
+                  <text x="248" y="128" text-anchor="middle" class="fill-slate-400 font-mono text-[9px]">+1σ</text>
+                </svg>
+              </div>
+
+              <div class="grid grid-cols-3 divide-x divide-slate-200/80 dark:divide-slate-800/80 border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-950/50">
+                <div class="p-3.5 text-center"><div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Mean (μ)</div><div id="stat-mu" class="font-mono text-sm font-semibold text-slate-900 dark:text-white mt-0.5">0.00</div></div>
+                <div class="p-3.5 text-center"><div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Std Dev (σ)</div><div id="stat-sigma" class="font-mono text-sm font-semibold text-slate-900 dark:text-white mt-0.5">1.00</div></div>
+                <div class="p-3.5 text-center"><div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Model Fit (R²)</div><div id="stat-r2" class="font-mono text-sm font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">0.94</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="py-20 sm:py-24 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <p class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">01 / About</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Analytical Rigor Meets Applied Modeling</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div id="about-bio" class="lg:col-span-6 space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed text-base">
+            <p>I'm Enoch Liu, a mathematically driven problem solver focused on probability theory, statistical inference, and quantitative modeling. I enjoy bridging rigorous proofs and theoretical foundations with practical computational tools.</p>
+            <p>My work centers on Bayesian modeling, time series forecasting, stochastic simulation, and causal inference. Whether deriving estimators on paper or building reproducible workflows in R and Python, I aim to turn complex data into clear, interpretable models.</p>
+          </div>
+
+          <div id="about-highlights" class="lg:col-span-6 grid grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-slate-900/70 backdrop-blur-sm">
+              <div class="flex items-center gap-3 mb-2"><span class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-mono text-sm font-bold">𝔼</span><h3 class="font-display font-bold text-slate-900 dark:text-white">Statistical Modeling</h3></div>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Designing hierarchical Bayesian models, GLMs, and time series forecasts with calibrated uncertainty quantification.</p>
+            </div>
+            <div class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-slate-900/70 backdrop-blur-sm">
+              <div class="flex items-center gap-3 mb-2"><span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-mono text-sm font-bold">∫</span><h3 class="font-display font-bold text-slate-900 dark:text-white">Quantitative Analysis</h3></div>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Applying stochastic processes, Monte Carlo simulation, and optimization to evaluate risk and system dynamics.</p>
+            </div>
+            <div class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-slate-900/70 backdrop-blur-sm">
+              <div class="flex items-center gap-3 mb-2"><span class="w-8 h-8 rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center font-mono text-sm font-bold">∑</span><h3 class="font-display font-bold text-slate-900 dark:text-white">Reproducible Research</h3></div>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Communicating derivations and empirical results clearly through LaTeX, R Markdown, Jupyter, and clean code.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="toolkit" class="py-20 sm:py-24 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-100/50 dark:bg-slate-950/50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">02 / Toolkit</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Mathematical & Statistical Toolkit</h2>
+        </div>
+        <div id="toolkit-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <section id="projects" class="py-20 sm:py-24 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">03 / Projects</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Selected Quantitative Work</h2>
+          </div>
+          <div id="project-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by tag"></div>
+        </div>
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6" data-featured="true"></div>
+        <div class="mt-8">
+          <a href="projects.html" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Browse full projects archive →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="py-20 sm:py-24 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-100/50 dark:bg-slate-950/50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">04 / Timeline</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Experience & Education</h2>
+        </div>
+        <div id="experience-timeline" class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 sm:ml-4 space-y-6"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">05 / Contact</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Let's Connect</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5 space-y-6">
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Interested in collaborating on statistical modeling, quantitative research, or data analysis? Feel free to reach out directly via email or connect on LinkedIn and GitHub.</p>
+
+            <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Direct Email</p>
+                <a href="mailto:enochliu2024@gmail.com" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 truncate block">enochliu2024@gmail.com</a>
+              </div>
+              <button id="copy-email-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-medium hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors">Copy Email</button>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <a href="https://www.linkedin.com/in/enoch-liu1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 text-sm font-medium text-slate-800 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all">LinkedIn ↗</a>
+              <a href="https://github.com/Enoch-1Liu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 text-sm font-medium text-slate-800 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all">GitHub ↗</a>
             </div>
           </div>
 
-          <form id="contact-form" class="card">
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input id="name" name="name" type="text" required placeholder="Your name" />
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" required placeholder="you@example.com" />
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="4" required placeholder="Write your message..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Send Message</button>
-          </form>
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="form-name" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Your Name</label>
+                  <input id="form-name" name="name" type="text" required placeholder="Alex Chen" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-sm" />
+                </div>
+                <div>
+                  <label for="form-email" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Your Email</label>
+                  <input id="form-email" name="email" type="email" required placeholder="alex@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label for="form-subject" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Subject</label>
+                <input id="form-subject" name="subject" type="text" required placeholder="Research collaboration or inquiry" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-sm" />
+              </div>
+              <div>
+                <label for="form-message" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Message</label>
+                <textarea id="form-message" name="message" rows="4" required placeholder="Tell me a bit about your project or question..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-sm resize-y"></textarea>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Submits via Formspree if configured, or opens your default email client.</p>
+                <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-all">Send Message</button>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">© <span id="year">2026</span> Enoch Liu. Hosted on GitHub Pages.</div>
+  <footer class="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 py-10 bg-white/40 dark:bg-[#070b14]/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <p id="footer-copyright">© 2026 Enoch Liu. All rights reserved.</p>
+      <a href="#top" class="inline-flex items-center gap-1.5 font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Back to top ↑</a>
+    </div>
   </footer>
+
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-medium shadow-lg flex items-center gap-2.5">
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
 </body>
 </html>
