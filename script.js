@@ -38,7 +38,7 @@ const SITE_CONFIG = {
     {
       category: 'Languages & Computing',
       symbol: '>_',
-      items: ['R', 'Python', 'SQL', 'MATLAB', 'LaTeX', 'Git'],
+      items: ['Python', 'R', 'C++ (Learning)', 'Git/GitHub', 'LaTeX'],
     },
     {
       category: 'Libraries & Tools',
@@ -49,8 +49,8 @@ const SITE_CONFIG = {
         'pandas',
         'statsmodels',
         'scikit-learn',
-        'PyMC / Stan',
-        'ggplot2',
+        'matplotlib',
+        'manim',
       ],
     },
   ],
