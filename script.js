@@ -313,8 +313,6 @@ function showToast(message) {
   } catch (e) {}
 }
 
-let toastTimer = null; // add near top with activeDistKey & activeTag
-
 function copyEmailFallback(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(
