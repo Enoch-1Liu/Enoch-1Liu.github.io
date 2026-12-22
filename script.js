@@ -62,7 +62,7 @@ const SITE_CONFIG = {
       year: 'February 2026',
       summary:
         "Introduction to group theory and a little connection to the Rubik's Cube.",
-      tools: ['Abstract Algebra', 'Group Theory', 'LaTeX', 'PDF'],
+      tools: ['Abstract Algebra', 'Group Theory', 'LaTeX'],
       githubUrl: 'https://github.com/Enoch-1Liu',
       pdfUrl: 'pdfs/algebra-cube.pdf',
       demoUrl: '',
