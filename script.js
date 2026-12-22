@@ -132,7 +132,7 @@ const SITE_CONFIG = {
     {
       period: '2024 — 2028',
       type: 'Education',
-      role: 'Quantitative Coursework & Research',
+      role: 'Education',
       organization: "B.A. in Mathematics @ Temple University (2026-2028), B.S. in Mathematics & Data Science (Double Major) @ Saint Joseph's University (2024-2026)",
       highlights: [
         'Coursework: Real Analysis, Linear Algebra, Probability Theory, Stochastic Processes, Abstract Algebra, Complex Analysis, Calculus I-III, Numerical Analysis, Mathematical Optimization (+ Convex Analysis).',
