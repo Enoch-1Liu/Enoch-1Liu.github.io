@@ -86,7 +86,7 @@ const SITE_CONFIG = {
       year: 'November 2026',
       summary:
         'Final project for CIS1051, this project created a visualization of the Fourier Transform using the manim package (developed by 3Blue1Brown). We also created a side project in streamlit that helped visualize simple graphs (2D, 3D, Matrices).',
-      tools: ['Python', 'manimgl', 'streamlit'],
+      tools: ['Python', 'manimgl', 'streamlit'， 'Jupyter Notebook'],
       githubUrl: 'https://github.com/Enoch-1Liu/CIS1051-Final-Project',
       pdfUrl: '',
       demoUrl: 'https://youtu.be/ECz5qeTp8z0',
@@ -133,9 +133,9 @@ const SITE_CONFIG = {
       period: '2024 — 2028',
       type: 'Education',
       role: 'Quantitative Coursework & Research',
-      organization: "B.A. in Mathematics @ Temple University (2026-2028), B.S. in Mathematics and Data Science (Double Major) @ Saint Joseph's University",
+      organization: "B.A. in Mathematics @ Temple University (2026-2028), B.S. in Mathematics and Data Science (Double Major) @ Saint Joseph's University (2024-2026)",
       highlights: [
-        'Coursework: Real Analysis, Linear Algebra, Probability Theory, Mathematical Statistics, Stochastic Processes, Abstract Algebra.',
+        'Coursework: Real Analysis, Linear Algebra, Probability Theory, Stochastic Processes, Abstract Algebra, Complex Analysis.',
         'Paired proof-based theory with statistical computing in R, Python, and LaTeX.',
       ],
     },
