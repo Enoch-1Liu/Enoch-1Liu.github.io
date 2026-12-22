@@ -1,49 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects — Enoch Liu</title>
+  <title>Projects Archive — Enoch Liu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('enoch-portfolio-theme');
+        if (stored === 'light') document.documentElement.classList.remove('dark');
+        else if (stored === 'dark') document.documentElement.classList.add('dark');
+        else if (!window.matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.classList.add('dark');
+      } catch (e) { document.documentElement.classList.add('dark'); }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
   <link rel="stylesheet" href="style.css" />
   <script src="script.js" defer></script>
 </head>
-<body>
-  <canvas id="math-canvas" aria-hidden="true"></canvas>
+<body class="relative bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 font-sans antialiased overflow-x-hidden">
+  <canvas id="math-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-95" aria-hidden="true"></canvas>
 
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html"><span>∑</span> Enoch Liu</a>
-      <ul class="nav-links">
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="index.html#toolkit">Toolkit</a></li>
-        <li><a href="projects.html" class="active">Projects</a></li>
-        <li><a href="index.html#timeline">Timeline</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
-        <li><button id="theme-toggle" class="theme-btn" type="button">Dark</button></li>
-      </ul>
+  <header class="fixed top-0 inset-x-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#070b14]/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-indigo-500 text-white font-display font-bold text-sm flex items-center justify-center">EL</span>
+        <span class="font-display font-bold text-base text-slate-900 dark:text-white">Enoch Liu</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-sm font-medium">Home</a>
+        <button id="theme-toggle" type="button" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-sm" aria-label="Toggle color theme">Theme</button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section>
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">Archive</span>
-            <h1>All Projects & Writeups</h1>
-            <p>Browse mathematical writeups, PDFs, and statistical modeling projects. Filter by category below.</p>
-          </div>
-          <a href="index.html" class="btn btn-secondary">← Back Home</a>
+  <main class="relative z-10 pt-28 pb-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">Archive</p>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">All Projects & Writeups</h1>
         </div>
-
-        <div id="filter-bar" class="filter-bar"></div>
-        <div id="projects-grid" class="projects-grid" data-featured="false"></div>
+        <div id="project-filters" class="flex flex-wrap gap-2"></div>
       </div>
-    </section>
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6" data-featured="false"></div>
+    </div>
   </main>
 
-  <footer>
-    <div class="container">© 2026 Enoch Liu. Hosted on GitHub Pages.</div>
+  <footer class="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+    <p id="footer-copyright">© 2026 Enoch Liu. All rights reserved.</p>
   </footer>
 </body>
 </html>
