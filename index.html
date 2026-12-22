@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Enoch Liu — Portfolio</title>
-  <meta name="description" content="Personal portfolio of Enoch Liu — Software Developer & Builder." />
+  <title>Enoch Liu — Mathematics &amp; Statistics Portfolio</title>
+  <meta name="description" content="Personal portfolio of Enoch Liu — Mathematics, Statistics, Probability & Quantitative Modeling." />
 
   <!-- Google Fonts: Plus Jakarta Sans, Inter, and JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -67,15 +67,15 @@
     @keyframes ambientFloat {
       0%, 100% {
         transform: translate3d(0, 0, 0) scale(1);
-        opacity: 0.45;
+        opacity: 0.35;
       }
       50% {
-        transform: translate3d(24px, -18px, 0) scale(1.06);
-        opacity: 0.65;
+        transform: translate3d(20px, -16px, 0) scale(1.05);
+        opacity: 0.55;
       }
     }
     .hero-glow {
-      animation: ambientFloat 14s ease-in-out infinite;
+      animation: ambientFloat 16s ease-in-out infinite;
     }
 
     /* Scroll reveal utility classes */
@@ -107,14 +107,21 @@
   </style>
 </head>
 
-<body class="bg-zinc-50 text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 font-sans antialiased selection:bg-accent-500/20 selection:text-accent-600 dark:selection:text-accent-400 transition-colors duration-300 overflow-x-hidden">
+<body class="relative bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 font-sans antialiased selection:bg-accent-500/20 selection:text-accent-600 dark:selection:text-accent-400 transition-colors duration-300 overflow-x-hidden">
+
+  <!-- Interactive Mathematical Background Canvas -->
+  <canvas
+    id="math-bg-canvas"
+    class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-90"
+    aria-hidden="true"
+  ></canvas>
 
   <!-- =====================================================================
        STICKY GLASSMORPHIC NAVBAR
   ====================================================================== -->
   <header
     id="navbar"
-    class="fixed top-0 inset-x-0 z-40 border-b border-zinc-200/70 dark:border-zinc-800/70 bg-white/75 dark:bg-[#09090b]/75 backdrop-blur-md transition-colors duration-300"
+    class="fixed top-0 inset-x-0 z-40 border-b border-slate-200/70 dark:border-slate-800/70 bg-white/75 dark:bg-[#070b14]/75 backdrop-blur-md transition-colors duration-300"
   >
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <!-- Brand / Monogram -->
@@ -201,14 +208,14 @@
     </div>
   </header>
 
-  <main id="top" class="relative pt-16">
+  <main id="top" class="relative z-10 pt-16">
     <!-- ===================================================================
          HERO SECTION
     ==================================================================== -->
-    <section class="relative overflow-hidden border-b border-zinc-200/70 dark:border-zinc-800/70">
+    <section class="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/70">
       <!-- Tasteful ambient background glow -->
       <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div class="hero-glow absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-gradient-to-tr from-accent-500/20 via-sky-400/15 to-purple-500/20 blur-3xl dark:from-accent-500/20 dark:via-sky-500/10 dark:to-indigo-500/20"></div>
+        <div class="hero-glow absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-gradient-to-tr from-accent-500/20 via-teal-400/15 to-emerald-500/15 blur-3xl dark:from-accent-500/20 dark:via-teal-500/10 dark:to-emerald-500/15"></div>
         <div class="hero-glow absolute top-1/2 -left-32 w-[340px] h-[340px] rounded-full bg-gradient-to-br from-emerald-400/10 via-accent-400/10 to-transparent blur-3xl" style="animation-delay: -6s;"></div>
       </div>
 
@@ -217,73 +224,77 @@
           <!-- Left Column: Intro & CTAs -->
           <div class="lg:col-span-7 space-y-7">
             <!-- Status Pill -->
-            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 shadow-sm">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 shadow-sm">
               <span class="relative flex h-2.5 w-2.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
               </span>
-              <span id="hero-status" class="font-mono text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                Available for opportunities
+              <span id="hero-status" class="font-mono text-xs font-medium text-slate-700 dark:text-slate-300">
+                Open to quantitative &amp; research opportunities
               </span>
             </div>
 
             <!-- Headline -->
             <div class="space-y-4">
-              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-[1.08]">
-                Hi, I'm <span id="hero-name" class="bg-gradient-to-r from-zinc-900 via-zinc-700 to-zinc-900 dark:from-white dark:via-zinc-200 dark:to-zinc-400 bg-clip-text text-transparent">Enoch Liu</span>.
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+                Hi, I'm <span id="hero-name" class="bg-gradient-to-r from-slate-900 via-indigo-700 to-teal-700 dark:from-white dark:via-indigo-200 dark:to-teal-300 bg-clip-text text-transparent">Enoch Liu</span>.
               </h1>
-              <p id="hero-role" class="font-display text-xl sm:text-2xl font-semibold text-zinc-600 dark:text-zinc-400">
-                Software Developer &amp; Systems Builder
+              <p id="hero-role" class="font-display text-xl sm:text-2xl font-semibold text-slate-600 dark:text-slate-300">
+                Mathematics &amp; Statistics &nbsp;|&nbsp; Quantitative Analysis &amp; Modeling
               </p>
-              <p id="hero-tagline" class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
-                I design and engineer clean, fast, and reliable software—from thoughtful web applications to practical developer tools.
+              <p id="hero-tagline" class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
+                Focused on analytical rigor, statistical inference, and stochastic processes—turning complex, noisy data into clear mathematical models and actionable insight.
               </p>
             </div>
-
-            <!-- CTAs -->
-            <div class="flex flex-wrap items-center gap-3.5 pt-2">
-              <a
-                href="#projects"
-                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-medium text-sm shadow-sm hover:bg-zinc-800 dark:hover:bg-white hover:-translate-y-0.5 transition-all"
-              >
-                Explore Projects
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </a>
-              <a
-                href="#contact"
-                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white/70 dark:bg-zinc-900/70 text-zinc-900 dark:text-zinc-100 font-medium text-sm hover:border-zinc-400 dark:hover:border-zinc-600 hover:-translate-y-0.5 transition-all"
-              >
-                Contact Me
-              </a>
-              <a
-                id="hero-github-link"
-                href="https://github.com/Enoch-1Liu"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
-              >
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
-                </svg>
-                GitHub
-              </a>
-            </div>
-          </div>
-
-          <!-- Right Column: Interactive Profile / Code Card -->
+          <!-- Right Column: Interactive Probability Distribution & Summary Card -->
           <div class="lg:col-span-5">
-            <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/80 shadow-xl shadow-zinc-200/40 dark:shadow-black/40 overflow-hidden backdrop-blur-sm">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 shadow-xl shadow-slate-200/50 dark:shadow-black/50 overflow-hidden backdrop-blur-sm">
               <!-- Window Chrome -->
-              <div class="px-4 py-3 border-b border-zinc-200/80 dark:border-zinc-800/80 flex items-center justify-between bg-zinc-50/80 dark:bg-zinc-950/60">
+              <div class="px-4 py-3 border-b border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between bg-slate-50/80 dark:bg-slate-950/60">
                 <div class="flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700"></span>
                 </div>
-                <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">profile.json</span>
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">normal_model.R</span>
                 <span class="w-8"></span>
+              </div>
+
+              <!-- Stylized SVG Gaussian Curve & Regression Widget -->
+              <div class="px-6 pt-5 pb-2 border-b border-slate-100 dark:border-slate-800/70 bg-gradient-to-b from-indigo-50/40 to-transparent dark:from-indigo-950/20 dark:to-transparent">
+                <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-2">
+                  <span>f(x) = (σ√2π)⁻¹ exp(−½((x−μ)/σ)²)</span>
+                  <span class="text-emerald-600 dark:text-emerald-400">R² = 0.94</span>
+                </div>
+                <svg viewBox="0 0 360 120" class="w-full h-28 overflow-visible" aria-label="Normal distribution curve illustration">
+                  <defs>
+                    <linearGradient id="bellFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.32" />
+                      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.02" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Subtle coordinate grid lines -->
+                  <line x1="20" y1="100" x2="340" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1" />
+                  <line x1="180" y1="14" x2="180" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1" stroke-dasharray="3 3" />
+                  <line x1="115" y1="54" x2="115" y2="100" class="stroke-slate-200 dark:stroke-slate-800" stroke-width="1" stroke-dasharray="2 3" />
+                  <line x1="245" y1="54" x2="245" y2="100" class="stroke-slate-200 dark:stroke-slate-800" stroke-width="1" stroke-dasharray="2 3" />
+                  <!-- Shaded 95% CI area -->
+                  <path d="M 30 100 C 80 99, 108 82, 130 52 C 150 24, 165 16, 180 16 C 195 16, 210 24, 230 52 C 252 82, 280 99, 330 100 Z" fill="url(#bellFill)" />
+                  <!-- Bell curve stroke -->
+                  <path d="M 30 100 C 80 99, 108 82, 130 52 C 150 24, 165 16, 180 16 C 195 16, 210 24, 230 52 C 252 82, 280 99, 330 100" fill="none" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round" />
+                  <!-- Scatter / sample observations along curve -->
+                  <circle cx="95" cy="88" r="2.6" class="fill-emerald-500" opacity="0.85" />
+                  <circle cx="132" cy="50" r="2.6" class="fill-emerald-500" opacity="0.85" />
+                  <circle cx="164" cy="21" r="2.6" class="fill-emerald-500" opacity="0.85" />
+                  <circle cx="180" cy="16" r="3" class="fill-indigo-500" />
+                  <circle cx="206" cy="28" r="2.6" class="fill-emerald-500" opacity="0.85" />
+                  <circle cx="238" cy="60" r="2.6" class="fill-emerald-500" opacity="0.85" />
+                  <circle cx="272" cy="92" r="2.6" class="fill-emerald-500" opacity="0.85" />
+                  <!-- Axis labels -->
+                  <text x="115" y="114" text-anchor="middle" class="fill-slate-400 font-mono text-[9px]">−1σ</text>
+                  <text x="180" y="114" text-anchor="middle" class="fill-indigo-500 dark:fill-indigo-400 font-mono text-[9px] font-semibold">μ</text>
+                  <text x="245" y="114" text-anchor="middle" class="fill-slate-400 font-mono text-[9px]">+1σ</text>
+                </svg>
               </div>
 
               <!-- Profile Facts -->
@@ -435,7 +446,7 @@
                     name="name"
                     type="text"
                     required
-                    placeholder="Paul Erdős"
+                    placeholder="Alex Chen"
                     class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-accent-500/40 focus:border-accent-500 transition-all"
                   />
                 </div>
@@ -484,7 +495,7 @@
 
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                 <p class="text-xs text-zinc-500 dark:text-zinc-400">
-                  Opens your default email client.
+                  Opens your default email client (or submits via Formspree if configured).
                 </p>
                 <button
                   type="submit"
@@ -611,104 +622,138 @@
       personal: {
         name: 'Enoch Liu',
         initials: 'EL',
-        role: 'Mathematics Student @ Temple University',
-        availability: 'Working on projects!',
+        role: 'Mathematics & Statistics  |  Quantitative Analysis & Modeling',
+        availability: 'Open to quantitative & research opportunities',
         tagline:
-          'I work in applied math and statistics to apply abstract ideas to real-world problems.',
+          'Focused on analytical rigor, statistical inference, and stochastic processes—turning complex, noisy data into clear mathematical models and actionable insight.',
         location: 'United States',
-        focus: 'Math and Coding',
-        interests: 'Quantitative Finance, Applied Math, Probability & Statistics',
+        focus: 'Probability, Statistical Inference & Quantitative Modeling',
+        primaryStack: 'R, Python, MATLAB, SQL, LaTeX',
         email: 'enochliu2024@gmail.com',
         githubUrl: 'https://github.com/Enoch-1Liu',
         linkedinUrl: 'https://www.linkedin.com/in/enoch-liu1',
         /**
-         * Leave empty '' to use the default mailto: fallback.
+         * OPTIONAL: Zero-backend Contact Form on GitHub Pages via Formspree
+         * 1. Create a free form at https://formspree.io
+         * 2. Paste your endpoint URL below (e.g. 'https://formspree.io/f/xxxxxxx')
+         * 3. Leave empty '' to use the default mailto: fallback.
          */
         formspreeEndpoint: '',
       },
 
       about: [
-        "I'm Enoch Liu, a math student who enjoys turning complex and abstract concepts into applicable work. ",
-        'Whether I am building full-stack web applications, automating workflows with CLI utilities, or experimenting with new systems concepts, I focus on writing clear code and shipping work that holds up in the real world.',
-        'Outside of coding, I enjoy learning about distributed systems, refining my developer setup, and collaborating with people who care about craft.',
+        "I'm Enoch Liu, a mathematically driven problem solver focused on statistics, probability theory, and quantitative modeling. I enjoy bridging rigorous mathematical theory with practical computational methods to uncover structure in complex data.",
+        'My work centers on statistical inference, Bayesian modeling, stochastic processes, time series forecasting, and reproducible data analysis. Whether deriving estimators on paper or implementing simulations in R and Python, I prioritize clarity, validation, and mathematical soundness.',
+        'Outside of formal coursework and modeling projects, I enjoy exploring applied probability, refining statistical visualizations, and collaborating on research-oriented quantitative problems.',
       ],
 
       skills: {
-        Languages: ['Python', 'SQL', 'C++ (Learning)', 'R'],
-        'Frameworks & Web': ['React', 'Next.js', 'Node.js', 'Express', 'Tailwind CSS', 'REST APIs'],
-        'Tools & Platforms': ['Git & GitHub', 'Docker', 'Linux', 'PostgreSQL', 'GitHub Actions', 'VS Code'],
+        'Mathematical Foundations': [
+          'Real Analysis',
+          'Linear Algebra',
+          'Multivariable Calculus',
+          'Differential Equations',
+          'Discrete Math',
+          'Optimization',
+        ],
+        'Probability & Statistics': [
+          'Statistical Inference',
+          'Bayesian Modeling',
+          'Stochastic Processes',
+          'Time Series Analysis',
+          'Hypothesis Testing',
+          'Regression & GLMs',
+          'Experimental Design',
+        ],
+        'Quantitative & Statistical Computing': [
+          'R / tidyverse / ggplot2',
+          'Python / NumPy / SciPy',
+          'statsmodels / scikit-learn',
+          'MATLAB',
+          'SQL',
+          'LaTeX',
+          'Git',
+        ],
+        'Data Visualization & Communication': [
+          'Statistical Graphics',
+          'Interactive Dashboards',
+          'Technical Writing',
+          'Reproducible Research',
+          'R Markdown',
+          'Jupyter',
+        ],
       },
 
       projects: [
         {
-          id: 'taskflow-workspace',
-          title: 'TaskFlow Workspace',
-          category: 'Web Apps',
+          id: 'bayesian-hierarchical-mcmc',
+          title: 'Bayesian Hierarchical Modeling & MCMC',
+          category: 'Statistics',
           year: '2026',
           summary:
-            'A keyboard-first personal project and task manager with instant search, markdown notes, and local-first sync.',
+            'A hierarchical Bayesian inference framework using Hamiltonian Monte Carlo (Stan) to estimate grouped parameters with partial pooling and uncertainty quantification.',
           details:
-            'Built to replace bloated productivity tools with a fast, distraction-free workspace. TaskFlow supports command-palette navigation, custom priority views, and offline persistence so you can organize projects without friction.',
+            'Implemented a multi-level Bayesian model to analyze nested observational data where sample sizes vary widely across groups. Evaluated prior sensitivity, convergence diagnostics (R-hat, effective sample size), and posterior predictive checks in R and Stan.',
           highlights: [
-            'Sub-50ms client-side search and filtering across tasks and notes.',
-            'Full keyboard navigation with a customizable command palette.',
-            'Responsive dark/light interface with automatic localStorage persistence.',
+            'Partial pooling reduced estimation variance on sparse subgroups compared to unpooled MLE.',
+            'Verified MCMC chain convergence using trace plots, R-hat < 1.01, and divergence checks.',
+            'Produced reproducible R Markdown reports with posterior credible interval visualizations.',
           ],
-          techStack: ['TypeScript', 'React', 'Tailwind CSS', 'IndexedDB'],
-          repoUrl: 'https://github.com/Enoch-1Liu',
-          liveUrl: 'https://enoch-1liu.github.io',
-        },
-        {
-          id: 'devpulse-cli',
-          title: 'DevPulse CLI',
-          category: 'Tools & Systems',
-          year: '2025',
-          summary:
-            'A lightweight command-line utility for monitoring local microservices, port usage, and build logs in one terminal view.',
-          details:
-            'DevPulse eliminates the need to juggle five terminal tabs during local development. It reads a simple YAML config, spawns your dev servers, and presents structured, color-coded logs with automatic restart on crash.',
-          highlights: [
-            'Zero-config port conflict detection and graceful process cleanup.',
-            'Structured log filtering by service name and severity level.',
-            'Cross-platform binary support for macOS, Linux, and Windows.',
-          ],
-          techStack: ['Python', 'CLI', 'AsyncIO', 'YAML'],
+          techStack: ['R', 'Stan', 'Bayesian Inference', 'MCMC', 'ggplot2'],
           repoUrl: 'https://github.com/Enoch-1Liu',
           liveUrl: '',
         },
         {
-          id: 'algo-visualizer',
-          title: 'Graph & Pathfinding Studio',
-          category: 'Experiments',
+          id: 'time-series-volatility',
+          title: 'Time Series Forecasting & Volatility Analysis',
+          category: 'Modeling',
           year: '2025',
           summary:
-            'An interactive browser sandbox for visualizing A*, Dijkstra, BFS, and maze-generation algorithms in real time.',
+            'Forecasting pipeline combining ARIMA for conditional mean dynamics and GARCH models for time-varying volatility clustering.',
           details:
-            'Designed as an educational tool to build intuition around graph traversal and heuristics. Users can draw weighted obstacles, compare algorithm step counts side-by-side, and adjust playback speed.',
+            'Built an end-to-end econometric modeling workflow in Python to test stationarity (ADF/KPSS), identify lag orders via ACF/PACF and AIC/BIC, and evaluate out-of-sample rolling forecasts against naive baselines.',
           highlights: [
-            'Interactive grid canvas with mouse and touch drawing support.',
-            'Real-time metrics comparing visited nodes and shortest path length.',
-            'Built with vanilla HTML5 Canvas for smooth 60fps animations.',
+            'Automated stationarity testing, Box-Cox transformations, and residual diagnostics.',
+            'Captured volatility clustering with GARCH(1,1) to generate calibrated prediction intervals.',
+            'Benchmarked RMSE and MAE using expanding-window cross-validation.',
           ],
-          techStack: ['JavaScript', 'HTML5 Canvas', 'Algorithms'],
+          techStack: ['Python', 'statsmodels', 'ARIMA', 'GARCH', 'Time Series'],
+          repoUrl: 'https://github.com/Enoch-1Liu',
+          liveUrl: '',
+        },
+        {
+          id: 'monte-carlo-stochastic',
+          title: 'Monte Carlo & Stochastic Processes Explorer',
+          category: 'Probability',
+          year: '2025',
+          summary:
+            'Interactive simulation suite for Markov chains, Poisson processes, Brownian motion, and variance-reduced Monte Carlo estimation.',
+          details:
+            'Designed to investigate convergence rates of stochastic approximations under the Law of Large Numbers and Central Limit Theorem. Compares standard Monte Carlo against antithetic variates and control variates.',
+          highlights: [
+            'Simulated discrete/continuous-time Markov chains and verified stationary distributions.',
+            'Visualized geometric Brownian motion paths and empirical stopping-time distributions.',
+            'Demonstrated measurable variance reduction using control and antithetic variates.',
+          ],
+          techStack: ['Python', 'NumPy', 'SciPy', 'Monte Carlo', 'Probability'],
           repoUrl: 'https://github.com/Enoch-1Liu',
           liveUrl: 'https://enoch-1liu.github.io',
         },
         {
-          id: 'snippet-vault',
-          title: 'SnippetVault',
-          category: 'Web Apps',
+          id: 'multivariate-causal-study',
+          title: 'Multivariate Regression & Causal Inference',
+          category: 'Computing',
           year: '2024',
           summary:
-            'A minimalist code snippet manager with syntax highlighting, tag filtering, and one-click copy.',
+            'Applied econometric study estimating treatment effects using propensity score matching, difference-in-differences, and robust linear models.',
           details:
-            'A clean personal library for storing reusable shell commands, SQL queries, and boilerplate patterns. Focused on fast retrieval and clean export/import via JSON.',
+            'Conducted an empirical observational study addressing confounding bias and multicollinearity. Performed residual diagnostics, VIF checks, heteroskedasticity-consistent standard errors, and sensitivity analysis.',
           highlights: [
-            'Instant tag and language filtering with zero backend required.',
-            'One-click clipboard copy with visual confirmation.',
-            'JSON export and import for easy backup across machines.',
+            'Assessed covariate balance pre- and post-matching using standardized mean differences.',
+            'Applied HC3 robust standard errors and cross-validated regularized regression (Lasso/Ridge).',
+            'Documented assumptions and limitations clearly in a publication-style LaTeX report.',
           ],
-          techStack: ['HTML', 'Tailwind CSS', 'JavaScript'],
+          techStack: ['R', 'tidyverse', 'Econometrics', 'GLMs', 'LaTeX'],
           repoUrl: 'https://github.com/Enoch-1Liu',
           liveUrl: '',
         },
@@ -717,32 +762,32 @@
       experience: [
         {
           period: '2025 — Present',
-          role: 'Software Developer',
-          organization: 'Independent / Open Source',
-          type: 'Experience',
+          role: 'Quantitative & Statistical Research Projects',
+          organization: 'Independent / Academic Research',
+          type: 'Research',
           highlights: [
-            'Designing and shipping full-stack web applications and developer utilities with a focus on performance and clean UX.',
-            'Maintaining personal open-source repositories and automating deployments with GitHub Pages and GitHub Actions.',
+            'Developing reproducible statistical modeling pipelines in R and Python covering Bayesian inference, time series forecasting, and Monte Carlo simulation.',
+            'Authoring technical write-ups and mathematical derivations in LaTeX and R Markdown.',
           ],
         },
         {
           period: '2024 — 2025',
-          role: 'Software Engineering Intern',
-          organization: 'Tech Company (Placeholder)',
+          role: 'Teaching Assistant / Mathematics & Statistics Tutor',
+          organization: 'University Department (Placeholder)',
           type: 'Experience',
           highlights: [
-            'Built reusable frontend components and REST API integrations that improved internal workflow speed.',
-            'Collaborated in agile sprints, participated in code reviews, and wrote unit tests for critical modules.',
+            'Led problem-solving sessions covering Probability, Linear Algebra, Multivariable Calculus, and Statistical Inference.',
+            'Guided students in R/Python statistical computing labs and debugging quantitative assignments.',
           ],
         },
         {
           period: '2022 — 2026',
-          role: 'B.S. in Computer Science',
+          role: 'B.S. in Mathematics & Statistics',
           organization: 'University (Placeholder)',
           type: 'Education',
           highlights: [
-            'Coursework in Data Structures, Algorithms, Operating Systems, Databases, and Software Engineering.',
-            'Active member of the computer science club and hackathon participant.',
+            'Relevant coursework: Real Analysis, Linear Algebra, Probability Theory, Mathematical Statistics, Stochastic Processes, and Time Series Analysis.',
+            'Active participant in quantitative modeling competitions and statistical research seminars.',
           ],
         },
       ],
@@ -1203,6 +1248,130 @@
     }
 
     /* =====================================================================
+       SUBTLE INTERACTIVE MATH / STATISTICS BACKGROUND CANVAS
+    ===================================================================== */
+    function initMathBackground() {
+      const canvas = document.getElementById('math-bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let time = 0;
+
+      const symbols = ['∑', '∫', 'π', 'σ', 'μ', 'λ', '∇', '∂', '∞', '≈', '𝔼', 'ℝ'];
+      const particles = Array.from({ length: 22 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.00018,
+        vy: -0.00008 - Math.random() * 0.00016,
+        char: symbols[i % symbols.length],
+        size: 13 + Math.random() * 14,
+        alpha: 0.08 + Math.random() * 0.1,
+      }));
+
+      const nodes = Array.from({ length: 18 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.00015,
+        vy: (Math.random() - 0.5) * 0.00015,
+      }));
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function draw() {
+        const isDark = document.documentElement.classList.contains('dark');
+        ctx.clearRect(0, 0, width, height);
+
+        const gridColor = isDark ? 'rgba(148, 163, 184, 0.045)' : 'rgba(15, 23, 42, 0.04)';
+        const curveColor = isDark ? 'rgba(129, 140, 248, 0.14)' : 'rgba(79, 70, 229, 0.10)';
+        const nodeColor = isDark ? 'rgba(52, 211, 153, 0.18)' : 'rgba(5, 150, 105, 0.14)';
+        const symbolBase = isDark ? '148, 163, 184' : '51, 65, 85';
+
+        // 1. Subtle coordinate grid
+        const step = 64;
+        ctx.strokeStyle = gridColor;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let x = 0; x <= width; x += step) {
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, height);
+        }
+        for (let y = 0; y <= height; y += step) {
+          ctx.moveTo(0, y);
+          ctx.lineTo(width, y);
+        }
+        ctx.stroke();
+
+        // 2. Drifting Gaussian / Normal distribution curve
+        ctx.strokeStyle = curveColor;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        const mu = width * (0.5 + 0.18 * Math.sin(time * 0.00025));
+        const sigma = Math.max(width * 0.14, 140);
+        const baseline = height * 0.78;
+        const amp = Math.min(height * 0.28, 220);
+        for (let x = 0; x <= width; x += 6) {
+          const z = (x - mu) / sigma;
+          const y = baseline - amp * Math.exp(-0.5 * z * z);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // 3. Faint scatter nodes & subtle connecting lines (regression / graph feel)
+        nodes.forEach((n) => {
+          n.x = (n.x + n.vx + 1) % 1;
+          n.y = (n.y + n.vy + 1) % 1;
+        });
+        ctx.strokeStyle = isDark ? 'rgba(99, 102, 241, 0.06)' : 'rgba(79, 70, 229, 0.05)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const dx = (nodes[i].x - nodes[j].x) * width;
+            const dy = (nodes[i].y - nodes[j].y) * height;
+            if (dx * dx + dy * dy < 160 * 160) {
+              ctx.beginPath();
+              ctx.moveTo(nodes[i].x * width, nodes[i].y * height);
+              ctx.lineTo(nodes[j].x * width, nodes[j].y * height);
+              ctx.stroke();
+            }
+          }
+        }
+        ctx.fillStyle = nodeColor;
+        nodes.forEach((n) => {
+          ctx.beginPath();
+          ctx.arc(n.x * width, n.y * height, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 4. Floating math symbols
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        particles.forEach((p) => {
+          p.x = (p.x + p.vx + 1) % 1;
+          p.y = (p.y + p.vy + 1) % 1;
+          ctx.font = `${p.size}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = `rgba(${symbolBase}, ${isDark ? p.alpha : p.alpha * 0.85})`;
+          ctx.fillText(p.char, p.x * width, p.y * height);
+        });
+
+        time += 16;
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(draw);
+    }
+
+    /* =====================================================================
        BOOTSTRAP
     ===================================================================== */
     document.addEventListener('DOMContentLoaded', () => {
@@ -1212,6 +1381,7 @@
       renderProjectsGrid();
       renderExperience();
       initInteractions();
+      initMathBackground();
     });
   </script>
 </body>
