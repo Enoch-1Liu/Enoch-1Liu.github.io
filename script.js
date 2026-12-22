@@ -74,7 +74,7 @@ const SITE_CONFIG = {
       year: 'July 2026',
       summary:
         'Used Monte-Carlo simulations to relate the G(n,p) (probabilistic) model to the G(n,M) (deterministic) model',
-      tools: ['Python', 'Jupyter Notebook'],
+      tools: ['Python', 'Jupyter Notebook', 'NumPy', 'NetworkX'],
       githubUrl: 'https://github.com/Enoch-1Liu/Erdos-Renyi',
       pdfUrl: '',
       demoUrl: '',
@@ -133,17 +133,17 @@ const SITE_CONFIG = {
       period: '2024 — 2028',
       type: 'Education',
       role: 'Quantitative Coursework & Research',
-      organization: "B.A. in Mathematics @ Temple University (2026-2028), B.S. in Mathematics and Data Science (Double Major) @ Saint Joseph's University (2024-2026)",
+      organization: "B.A. in Mathematics @ Temple University (2026-2028), B.S. in Mathematics & Data Science (Double Major) @ Saint Joseph's University (2024-2026)",
       highlights: [
         'Coursework: Real Analysis, Linear Algebra, Probability Theory, Stochastic Processes, Abstract Algebra, Complex Analysis.',
         'Paired proof-based theory with statistical computing in R, Python, and LaTeX.',
       ],
     },
     {
-      period: '2024 — 2025',
-      type: 'Research / Teaching',
-      role: 'Research & Problem-Solving Experience',
-      organization: 'Department of Mathematics & Statistics (Update details in SITE_CONFIG)',
+      period: 'Summer 2024',
+      type: 'Research',
+      role: 'Research Assistant',
+      organization: 'Department of Mathematics and Department of Finance @ SJU',
       highlights: [
         'Supported quantitative coursework, lab sessions, and diagnostics for regression and simulation models.',
         'Focused on uncertainty quantification, model validation, and clear technical writing.',
