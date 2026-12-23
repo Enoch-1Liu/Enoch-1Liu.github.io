@@ -135,7 +135,38 @@ const SITE_CONFIG = {
       featured: false,
     },
   ],
-
+    puzzles: [
+    {
+      topic: 'Probability',
+      title: 'Uniform Draws Until Sum Exceeds 1',
+      prompt:
+        'Let U₁, U₂, … be independent Uniform(0, 1) random variables. What is the expected number of draws N needed for their sum U₁ + U₂ + ⋯ + Uₙ to exceed 1?',
+      hint:
+        'Compute P(N > k) = P(U₁ + ⋯ + Uₖ ≤ 1) as the volume of a k-dimensional simplex, then sum P(N > k) over k ≥ 0.',
+      solution:
+        'The region {uᵢ ≥ 0, ∑ uᵢ ≤ 1} is the standard k-simplex with volume 1/k!, so P(N > k) = 1/k!. By the tail-sum formula, 𝔼[N] = ∑_{k=0}^∞ P(N > k) = ∑_{k=0}^∞ 1/k! = e ≈ 2.71828.',
+    },
+    {
+      topic: 'Combinatorics',
+      title: 'Ants on a Meter Stick',
+      prompt:
+        '100 ants are placed at arbitrary positions on a 1-meter stick, each facing either left or right. They all walk at 1 m/min. Whenever two ants collide, both instantaneously reverse direction. What is the maximum time until all ants have fallen off the stick?',
+      hint:
+        'Does it matter whether two colliding ants bounce off each other or simply pass right through each other?',
+      solution:
+        'Since the ants are indistinguishable, an elastic collision is identical to two ants walking straight through each other without changing speed or direction. Thus the last ant leaves in at most 1 minute (the time for an ant at one end to walk the full 1 meter).',
+    },
+    {
+      topic: 'Symmetry',
+      title: 'The Lost Boarding Pass',
+      prompt:
+        '100 passengers board a 100-seat plane one by one. The first passenger loses their ticket and picks a seat uniformly at random. Every subsequent passenger takes their assigned seat if available, or picks a random open seat otherwise. What is the probability the 100th passenger gets their own seat?',
+      hint:
+        'Track only two special seats: Seat 1 and Seat 100. Every random choice is equally likely to hit either one.',
+      solution:
+        'Whenever a displaced passenger picks randomly, they either choose Seat 1 (ending the chain so Passenger 100 gets Seat 100), choose Seat 100 (so Passenger 100 loses their seat), or pick another seat (continuing the process). By symmetry, Seat 1 and Seat 100 are equally likely to be taken first, so the probability is 1/2.',
+    },
+  ],
   timeline: [
     {
       period: 'Upcoming — Summer 2027',
@@ -589,6 +620,69 @@ function renderProjects() {
     .join('');
 }
 
+let currentPuzzleIdx = 0;
+
+function renderPuzzle() {
+  const card = document.getElementById('puzzle-card');
+  if (!card || !Array.isArray(SITE_CONFIG.puzzles) || !SITE_CONFIG.puzzles.length) return;
+  const p = SITE_CONFIG.puzzles[currentPuzzleIdx];
+
+  card.innerHTML = `
+    <div class="flex items-center justify-between gap-2">
+      <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">${p.topic}</span>
+      <span class="font-mono text-xs text-slate-400 dark:text-slate-500">${currentPuzzleIdx + 1} / ${SITE_CONFIG.puzzles.length}</span>
+    </div>
+    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">${p.title}</h3>
+    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${p.prompt}</p>
+
+    <div class="flex flex-wrap items-center gap-2.5 pt-2">
+      <button id="toggle-hint-btn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-mono text-xs text-slate-600 dark:text-slate-300 hover:border-indigo-400 transition-colors">
+        Show Hint
+      </button>
+      <button id="toggle-solution-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-indigo-600 text-white font-mono text-xs font-medium hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors">
+        Reveal Solution
+      </button>
+    </div>
+
+    <div id="puzzle-hint" class="hidden p-3.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+      <span class="font-mono font-semibold text-indigo-600 dark:text-indigo-400">Hint:</span> ${p.hint}
+    </div>
+    <div id="puzzle-solution" class="hidden p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+      <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block mb-1">Solution</span>
+      ${p.solution} <span class="float-right font-serif text-slate-400" aria-label="Q.E.D.">∎</span>
+    </div>
+  `;
+
+  const hintBtn = document.getElementById('toggle-hint-btn');
+  const solBtn = document.getElementById('toggle-solution-btn');
+  const hintBox = document.getElementById('puzzle-hint');
+  const solBox = document.getElementById('puzzle-solution');
+
+  if (hintBtn && hintBox) {
+    hintBtn.addEventListener('click', () => {
+      const hidden = hintBox.classList.toggle('hidden');
+      hintBtn.textContent = hidden ? 'Show Hint' : 'Hide Hint';
+    });
+  }
+  if (solBtn && solBox) {
+    solBtn.addEventListener('click', () => {
+      const hidden = solBox.classList.toggle('hidden');
+      solBtn.textContent = hidden ? 'Reveal Solution' : 'Hide Solution';
+    });
+  }
+}
+
+function initPuzzleWidget() {
+  renderPuzzle();
+  const nextBtn = document.getElementById('puzzle-next-btn');
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      currentPuzzleIdx = (currentPuzzleIdx + 1) % SITE_CONFIG.puzzles.length;
+      renderPuzzle();
+    });
+  }
+}
+
 function renderTimeline() {
   const container = document.getElementById('experience-timeline');
   if (!container) return;
@@ -1027,6 +1121,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { renderProjects(); } catch (e) { console.error('Projects render error:', e); }
   try { renderInterests(); } catch (e) { console.error('Interests render error:', e); }
   try { renderParticipation(); } catch (e) { console.error('Participation render error:', e); }
+  try { initPuzzleWidget(); } catch (e) {}
   try { renderTimeline(); } catch (e) { console.error('Timeline render error:', e); }
   try { initControls(); } catch (e) { console.error('Controls init error:', e); }
   try { initMathBackground(); } catch (e) { console.error('Canvas init error:', e); }
