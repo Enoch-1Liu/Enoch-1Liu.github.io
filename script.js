@@ -140,7 +140,17 @@ const SITE_CONFIG = {
       ],
     },
     {
-      period: 'Summer 2024',
+      period: 'Summer 2026',
+      type: 'Internship',
+      role: 'Actuarial Consulting Intern',
+      organization: 'WTW',
+      highlights: [
+        "Worked on defined benefit (pension) plans totalling ~200,000 participants, using WTW's proprietary actuarial software and Excel for funding and accounting liability calculations.",
+        'Worked on Gain/Loss analysis, identifying expected vs. actual liability differences and built a Python script to automate manual work, increasing efficiency by 25% in analysis.',
+      ],
+    },
+    {
+      period: 'Summer 2025',
       type: 'Research',
       role: 'Research Assistant',
       organization: 'Department of Mathematics and Department of Finance @ SJU',
