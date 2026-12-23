@@ -137,7 +137,7 @@ const SITE_CONFIG = {
       role: 'Operations Intern',
       organization: 'Susquehanna International Group',
       highlights: [
-        "I will be joining SIG in their Bala-Cynwyd office on the Operations team.",
+        "I will be joining SIG in their Bala-Cynwyd office this upcoming summer on the Operations team.",
       ],
     },
     {
