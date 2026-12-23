@@ -3,9 +3,9 @@ const SITE_CONFIG = {
     name: 'Enoch Liu',
     initials: 'EL',
     role: 'Mathematics, Statistics & Quantitative Modeling',
-    availability: 'Open to quantitative & research opportunities',
+    availability: 'Working on projects!',
     tagline:
-      'Bridging probability theory, statistical inference, and computational modeling to turn complex, noisy data into clear, interpretable insights.',
+      'Transforming complex and abstract mathematical concepts into real-world solutions',
     email: 'enochliu2024@gmail.com',
     githubUrl: 'https://github.com/Enoch-1Liu',
     linkedinUrl: 'https://www.linkedin.com/in/enoch-liu1',
@@ -120,13 +120,13 @@ const SITE_CONFIG = {
 
   timeline: [
     {
-      period: '2025 — Present',
-      type: 'Portfolio',
-      role: 'Mathematics & Statistics Portfolio',
-      organization: 'Enoch-1Liu.github.io — Independent Quantitative Work',
+      period: 'September 2026 — Present',
+      type: 'Research',
+      role: 'Research Assistant',
+      organization: 'Data Science Institute - Fox School of Business at Temple University',
       highlights: [
-        'Publishing formal mathematical writeups (including Algebra Cube PDF) alongside reproducible statistical code.',
-        'Building interactive probability and modeling demonstrations for GitHub Pages.',
+        "Working on AI variance of medical jargon outputs from discharge notes using GPT5.2's OpenAI API, measuring usability of AI in identifying missed diagnostic opportunities. ",
+        'Building a model collapse test, using compact LLMs in DNA sequencing of certain diseases.',
       ],
     },
     {
@@ -145,10 +145,11 @@ const SITE_CONFIG = {
       role: 'Research Assistant',
       organization: 'Department of Mathematics and Department of Finance @ SJU',
       highlights: [
-        'Supported quantitative coursework, lab sessions, and diagnostics for regression and simulation models.',
-        'Focused on uncertainty quantification, model validation, and clear technical writing.',
+        'Conducted statistical research improving confidence interval estimate for the coefficient of variation (specifical inverse coefficient of variation (ICV)). Testing for ICV under non-normality, non-independent and non-identically distributed observations',
+        'Used Monte-Carlo simulations on various measurement devices in R.',
+        'Developed a Python web scraper for the Finance Department to analyze ~400 Form 10K documents of USA-based energy firms, identifying patent trends related to the 2015 Paris Agreement (treaty to reduce manage climate change)',
       ],
-    },
+    }, 
   ],
   interests: [
     {
