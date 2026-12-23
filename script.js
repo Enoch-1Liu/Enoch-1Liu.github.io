@@ -634,6 +634,7 @@ const MATH_EQUATIONS = [
   'Var(X) = 𝔼[X²] − (𝔼[X])²',
   'ŷ = Xβ̂,   β̂ = (XᵀX)⁻¹Xᵀy',
   '∇ℓ(θ) = 0',
+  'Gal(𝐾/ℚ)≅(ℤ/𝑚ℤ)×'
 ];
 
 function initMathBackground() {
