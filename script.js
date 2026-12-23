@@ -189,7 +189,7 @@ const SITE_CONFIG = {
     {
       title: 'Photography',
       badge: 'Hobby',
-      description: 'I am a (very) amateur photographer, mainly into car and nature photography. I try to get out the house and take photos whenever possible, and love to bring my camera when I travel.',
+      description: 'I am a (very) amateur photographer, mainly into car and nature photography. I try to get out the house and take photos whenever possible, and love to bring my camera when I travel. I like playing around with Photoshop and Lightroom (editing with no rhyme or rhythm).',
       notes: ['Cars', 'Nature'],
       linkUrl: 'https://vsco.co/qwasount/gallery',
       linkLabel: 'VSCO Portfolio',
