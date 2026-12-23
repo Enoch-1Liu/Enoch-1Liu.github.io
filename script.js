@@ -220,16 +220,18 @@ const SITE_CONFIG = {
       organization: 'Institute of Clinical Bioethics (ICB) @ SJU',
       highlights: [
         'Lead coordinator for the Mobile Health Promoter, one of five pop-up health clinics organized by the ICB',
-        'The ICB provides free pop-up health clinics for underserved and underinsured populations in the Greater Philadelphia region',
+        'The ICB provides free pop-up health clinics for underserved and underinsured populations in the Greater Philadelphia region. I led a team of 20 in the Mobile Promoter, which specializes in moving to a new location every event.',
+        'On the interview committee (five people) in charge of accepting applications, interviewing and approving prospective fellows joining the ICB.',
+        'Presented two poster publications in New Orleans for the American Heart Association Scientific Session, November 2025.',
       ],
     },
     {
-      period: '2020 — Presnt',
+      period: '2020 — Present',
       type: 'Volunteer',
       role: 'Pianist',
       organization: 'Chinese Christian Church and Center',
       highlights: [
-        'Worship team member',
+        'Worship team member.',
       ],
     },
   ],
