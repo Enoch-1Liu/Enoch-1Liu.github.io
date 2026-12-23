@@ -592,8 +592,8 @@ function renderTimeline() {
       <div class="relative pl-8 sm:pl-10">
         ${
           item.logo
-            ? `<div class="absolute -left-5 top-4 w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white shadow-sm overflow-hidden flex items-center justify-center p-1">
-                <img src="${item.logo}" alt="${item.organization} logo" class="w-full h-full object-contain" loading="lazy" />
+            ? `<div class="absolute -left-5 top-4 w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white shadow-sm overflow-hidden flex items-center justify-center">
+                <img src="${item.logo}" alt="${item.organization} logo" class="w-full h-full object-cover" loading="lazy" />
               </div>`
             : `<span class="absolute -left-[7px] top-6 w-3 h-3 rounded-full bg-indigo-600 dark:bg-indigo-400 ring-4 ring-slate-100 dark:ring-slate-950" aria-hidden="true"></span>`
         }
