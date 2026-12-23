@@ -566,26 +566,35 @@ function renderProjects() {
 function renderTimeline() {
   const container = document.getElementById('experience-timeline');
   if (!container) return;
+
   container.innerHTML = SITE_CONFIG.timeline
     .map(
       (item) => `
       <div class="relative pl-8 sm:pl-10">
-        <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-indigo-600 dark:bg-indigo-400 ring-4 ring-slate-100 dark:ring-slate-950"></span>
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1.5">
-          <span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">${item.period}</span>
-          <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">${item.type}</span>
+        ${
+          item.logo
+            ? `<div class="absolute -left-5 top-4 w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white shadow-sm overflow-hidden flex items-center justify-center p-1">
+                <img src="${item.logo}" alt="${item.organization} logo" class="w-full h-full object-contain" loading="lazy" />
+              </div>`
+            : `<span class="absolute -left-[7px] top-6 w-3 h-3 rounded-full bg-indigo-600 dark:bg-indigo-400 ring-4 ring-slate-100 dark:ring-slate-950" aria-hidden="true"></span>`
+        }
+
+        <div class="p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-slate-900/75 backdrop-blur-sm">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1.5">
+            <span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">${item.period}</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">${item.type}</span>
+          </div>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">${item.role}</h3>
+          <p class="text-sm font-medium text-slate-600 dark:text-slate-400 mb-3">${item.organization}</p>
+          <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed list-disc pl-4">
+            ${item.highlights.map((h) => `<li>${h}</li>`).join('')}
+          </ul>
         </div>
-        <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">${item.role}</h3>
-        <p class="text-sm font-medium text-slate-600 dark:text-slate-400 mb-3">${item.organization}</p>
-        <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed list-disc pl-4">
-          ${item.highlights.map((h) => `<li>${h}</li>`).join('')}
-        </ul>
       </div>
     `
     )
     .join('');
 }
-
 function renderInterests() {
   const grid = document.getElementById('interests-grid');
   if (!grid || !Array.isArray(SITE_CONFIG.interests)) return;
