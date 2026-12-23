@@ -116,9 +116,9 @@ const SITE_CONFIG = {
       summary:
         'Placeholder Project',
       tools: ['Python', 'NumPy', 'SciPy', 'Monte Carlo'],
-      githubUrl: 'https://github.com/Enoch-1Liu',
+      githubUrl: '',
       pdfUrl: '',
-      demoUrl: 'https://enoch-1liu.github.io',
+      demoUrl: '',
       featured: false,
     },
     {
@@ -129,7 +129,7 @@ const SITE_CONFIG = {
       summary:
         'Placeholder Project',
       tools: ['R', 'tidyverse', 'GLMs', 'LaTeX'],
-      githubUrl: 'https://github.com/Enoch-1Liu',
+      githubUrl: '',
       pdfUrl: '',
       demoUrl: '',
       featured: false,
