@@ -896,7 +896,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try {
     const footer = document.getElementById('footer-copyright');
     if (footer) {
-      footer.innerHTML = `© ${new Date().getFullYear()} ${SITE_CONFIG.personal.name}. All rights reserved.`;
+      footer.innerHTML = `© ${new Date().getFullYear()} ${SITE_CONFIG.personal.name}. All rights reserved. Last Updated December 2026.`;
     }
   } catch (e) {}
 });
