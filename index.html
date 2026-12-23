@@ -64,10 +64,10 @@
 
   <header id="navbar" class="fixed top-0 inset-x-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#070b14]/80 backdrop-blur-md transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#top" class="group flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500" aria-label="Back to top">
-        <span id="nav-initials" class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-indigo-500 text-white font-display font-bold text-sm flex items-center justify-center tracking-tight shadow-sm group-hover:scale-105 transition-transform">EL</span>
-        <span id="nav-name" class="font-display font-bold text-base tracking-tight text-slate-900 dark:text-white">Enoch Liu</span>
+      <a href="#top" class="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500" aria-label="Back to top">
+        <span id="nav-name" class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Enoch Liu</span>
       </a>
+
 
        <!-- Navigation Bar -->
       <nav class="hidden md:flex items-center gap-1" aria-label="Primary navigation">
@@ -230,7 +230,9 @@
               <div class="grid grid-cols-3 divide-x divide-slate-200/80 dark:divide-slate-800/80 border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-950/50">
                 <div class="p-3.5 text-center"><div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Mean (μ)</div><div id="stat-mu" class="font-mono text-sm font-semibold text-slate-900 dark:text-white mt-0.5">0.00</div></div>
                 <div class="p-3.5 text-center"><div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Std Dev (σ)</div><div id="stat-sigma" class="font-mono text-sm font-semibold text-slate-900 dark:text-white mt-0.5">1.00</div></div>
-                <div class="p-3.5 text-center"><div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Model Fit (R²)</div><div id="stat-r2" class="font-mono text-sm font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">0.94</div></div>
+                <div class="p-3.5 text-center">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Peak f(x)</div>
+                <div id="stat-peak" class="font-mono text-sm font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">0.40</div>
               </div>
             </div>
           </div>
@@ -300,65 +302,38 @@
       </div>
     </section>
 
-    <section id="contact" class="py-20 sm:py-24">
+    <section id="contact" class="py-12 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-12">
+        <div class="mb-8">
           <p class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">05 / Contact</p>
           <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Let's Connect</h2>
         </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div class="lg:col-span-5 space-y-6">
-            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Interested in collaborating on statistical modeling, quantitative research, or data analysis? Feel free to reach out directly via email or connect on LinkedIn and GitHub.</p>
-
-            <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 flex items-center justify-between gap-3">
-              <div class="min-w-0">
-                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Direct Email</p>
-                <a href="mailto:enochliu2024@gmail.com" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 truncate block">enochliu2024@gmail.com</a>
-              </div>
-              <button id="copy-email-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-medium hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors">Copy Email</button>
+    
+        <div class="max-w-xl space-y-6">
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            Interested in collaborating on statistical modeling, quantitative research, or data analysis? Reach out directly via email or connect on LinkedIn and GitHub.
+          </p>
+    
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Direct Email</p>
+              <a href="mailto:enochliu2024@gmail.com" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 truncate block">enochliu2024@gmail.com</a>
             </div>
-
-            <div class="flex flex-wrap gap-3">
-              <a href="https://www.linkedin.com/in/enoch-liu1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 text-sm font-medium text-slate-800 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all">LinkedIn ↗</a>
-              <a href="https://github.com/Enoch-1Liu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 text-sm font-medium text-slate-800 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all">GitHub ↗</a>
-            </div>
+            <button id="copy-email-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-medium hover:bg-slate-800 dark:hover:bg-indigo-500 transition-colors">Copy Email</button>
           </div>
-
-          <div class="lg:col-span-7">
-            <form id="contact-form" class="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 space-y-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label for="form-name" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Your Name</label>
-                  <input id="form-name" name="name" type="text" required placeholder="Paul Erdős" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-sm" />
-                </div>
-                <div>
-                  <label for="form-email" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Your Email</label>
-                  <input id="form-email" name="email" type="email" required placeholder="erdős@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-sm" />
-                </div>
-              </div>
-              <div>
-                <label for="form-subject" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Subject</label>
-                <input id="form-subject" name="subject" type="text" required placeholder="Research collaboration or inquiry" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-sm" />
-              </div>
-              <div>
-                <label for="form-message" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Message</label>
-                <textarea id="form-message" name="message" rows="4" required placeholder="Tell me a bit about your project or question..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-sm resize-y"></textarea>
-              </div>
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                <p class="text-xs text-slate-500 dark:text-slate-400">Opens your default email client.</p>
-                <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-all">Send Message</button>
-              </div>
-            </form>
+    
+          <div class="flex flex-wrap gap-3">
+            <a href="https://www.linkedin.com/in/enoch-liu1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 text-sm font-medium text-slate-800 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all">LinkedIn ↗</a>
+            <a href="https://github.com/Enoch-1Liu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 text-sm font-medium text-slate-800 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all">GitHub ↗</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 py-10 bg-white/40 dark:bg-[#070b14]/60">
+  <footer class="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 py-8 bg-white/40 dark:bg-[#070b14]/60">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
-      <p id="footer-copyright">© 2026 Enoch Liu. All rights reserved. Last Updated: December 2026</p>
+      <p>Enoch Liu · Philadelphia, PA · Updated Dec 2026</p>
       <a href="#top" class="inline-flex items-center gap-1.5 font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Back to top ↑</a>
     </div>
   </footer>
