@@ -150,7 +150,6 @@ const SITE_CONFIG = {
       ],
     },
   ],
-  
   interests: [
     {
       title: 'Reading & Essays',
