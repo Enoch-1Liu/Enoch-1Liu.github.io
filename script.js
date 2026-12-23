@@ -57,15 +57,15 @@ const SITE_CONFIG = {
 
   projects: [
     {
-      title: 'Algebra Cube Writeup',
-      tag: 'Algebra',
-      year: 'February 2026',
+      title: 'Fourier Analysis Visualization',
+      tag: 'Visualization',
+      year: 'November 2026',
       summary:
-        "Introduction to group theory and a little connection to the Rubik's Cube.",
-      tools: ['Abstract Algebra', 'Group Theory', 'LaTeX'],
-      githubUrl: 'https://github.com/Enoch-1Liu',
-      pdfUrl: 'pdfs/algebra-cube.pdf',
-      demoUrl: '',
+        'Final project for CIS1051, this project created a visualization of the Fourier Transform using the manim package (developed by 3Blue1Brown). We also created a side project in streamlit that helped visualize simple graphs (2D, 3D, Matrices).',
+      tools: ['Python', 'manimgl', 'streamlit', 'Jupyter Notebook'],
+      githubUrl: 'https://github.com/Enoch-1Liu/CIS1051-Final-Project',
+      pdfUrl: '',
+      demoUrl: 'https://youtu.be/ECz5qeTp8z0',
       featured: true,
     },
     {
@@ -81,15 +81,15 @@ const SITE_CONFIG = {
       featured: true,
     },
     {
-      title: 'Fourier Analysis Visualization',
-      tag: 'Visualization',
-      year: 'November 2026',
+      title: 'Abstract Algebra & the Rubiks Cube',
+      tag: 'Algebra',
+      year: 'February 2026',
       summary:
-        'Final project for CIS1051, this project created a visualization of the Fourier Transform using the manim package (developed by 3Blue1Brown). We also created a side project in streamlit that helped visualize simple graphs (2D, 3D, Matrices).',
-      tools: ['Python', 'manimgl', 'streamlit', 'Jupyter Notebook'],
-      githubUrl: 'https://github.com/Enoch-1Liu/CIS1051-Final-Project',
-      pdfUrl: '',
-      demoUrl: 'https://youtu.be/ECz5qeTp8z0',
+        "Introduction to group theory and a little connection to the Rubik's Cube.",
+      tools: ['Abstract Algebra', 'Group Theory', 'LaTeX'],
+      githubUrl: 'https://github.com/Enoch-1Liu',
+      pdfUrl: 'pdfs/algebra-cube.pdf',
+      demoUrl: '',
       featured: true,
     },
     {
@@ -97,7 +97,7 @@ const SITE_CONFIG = {
       tag: 'Simulation',
       year: '2025',
       summary:
-        'Stochastic simulation toolkit exploring Markov chains, Brownian motion, and variance-reduction techniques including antithetic and control variates.',
+        'Placeholder Project',
       tools: ['Python', 'NumPy', 'SciPy', 'Monte Carlo'],
       githubUrl: 'https://github.com/Enoch-1Liu',
       pdfUrl: '',
@@ -109,7 +109,7 @@ const SITE_CONFIG = {
       tag: 'Causal Inference',
       year: '2024',
       summary:
-        'Empirical observational study estimating treatment effects via propensity score matching, difference-in-differences, and HC3 robust standard errors.',
+        'Placeholder Project',
       tools: ['R', 'tidyverse', 'GLMs', 'LaTeX'],
       githubUrl: 'https://github.com/Enoch-1Liu',
       pdfUrl: '',
