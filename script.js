@@ -259,7 +259,6 @@ const DISTRIBUTIONS = {
     formula: 'f(x) = (σ√2π)⁻¹ exp(−½((x−μ)/σ)²)',
     baseMu: 0,
     baseSigma: 1.0,
-    r2: '0.94',
     density: (x, mu, sigma) => {
       const z = (x - mu) / sigma;
       return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
@@ -270,7 +269,6 @@ const DISTRIBUTIONS = {
     formula: 'f(x) = (xσ√2π)⁻¹ exp(−(ln x−μ)² / 2σ²)',
     baseMu: 0.4,
     baseSigma: 0.8,
-    r2: '0.91',
     density: (x, mu, sigma) => {
       const u = x + 3.2;
       if (u <= 0.05) return 0;
@@ -283,7 +281,6 @@ const DISTRIBUTIONS = {
     formula: 'f(x) = π₁·N(μ₁, σ₁²) + π₂·N(μ₂, σ₂²)',
     baseMu: 0,
     baseSigma: 1.0,
-    r2: '0.96',
     density: (x, mu, sigma) => {
       const s = Math.max(0.45, sigma * 0.68);
       const g1 = Math.exp(-0.5 * Math.pow((x - (mu - 1.45)) / s, 2)) / (s * Math.sqrt(2 * Math.PI));
@@ -358,7 +355,8 @@ function updateDistributionPlot() {
   const sigmaVal = document.getElementById('slider-sigma-val');
   const statMu = document.getElementById('stat-mu');
   const statSigma = document.getElementById('stat-sigma');
-  const statR2 = document.getElementById('stat-r2');
+  const statPeak = document.getElementById('stat-peak');
+  if (statPeak) statPeak.textContent = maxVal.toFixed(2);
 
   if (fn) fn.textContent = d.filename;
   if (fm) fm.textContent = d.formula;
@@ -559,14 +557,18 @@ function renderProjects() {
                   </a>`
                 : ''
             }
-            <a
-              href="${project.githubUrl}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold hover:bg-slate-800 dark:hover:bg-white transition-colors"
-            >
-              GitHub
-            </a>
+            ${
+              project.githubUrl
+                ? `<a
+                    href="${project.githubUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold hover:bg-slate-800 dark:hover:bg-white transition-colors"
+                  >
+                    GitHub
+                  </a>`
+                : ''
+            }
             ${
               project.demoUrl
                 ? `<a
