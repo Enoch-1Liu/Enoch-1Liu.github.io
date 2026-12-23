@@ -767,6 +767,100 @@ function initControls() {
   }
 }
 
+function hilbertPoints(x0, y0, xi, xj, yi, yj, n, pts) {
+  if (n <= 0) {
+    pts.push([x0 + (xi + yi) / 2, y0 + (xj + yj) / 2]);
+  } else {
+    hilbertPoints(x0, y0, yi / 2, yj / 2, xi / 2, xj / 2, n - 1, pts);
+    hilbertPoints(x0 + xi / 2, y0 + xj / 2, xi / 2, xj / 2, yi / 2, yj / 2, n - 1, pts);
+    hilbertPoints(x0 + xi / 2 + yi / 2, y0 + xj / 2 + yj / 2, xi / 2, xj / 2, yi / 2, yj / 2, n - 1, pts);
+    hilbertPoints(x0 + xi / 2 + yi, y0 + xj / 2 + yj, -yi / 2, -yj / 2, -xi / 2, -xj / 2, n - 1, pts);
+  }
+}
+
+function dragonPoints(iterations) {
+  let pts = [
+    [0, 0],
+    [1, 0],
+  ];
+  for (let iter = 0; iter < iterations; iter++) {
+    const next = [pts[0]];
+    let dir = 1;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [ax, ay] = pts[i];
+      const [bx, by] = pts[i + 1];
+      const mx = (ax + bx) / 2;
+      const my = (ay + by) / 2;
+      const dx = (bx - ax) / 2;
+      const dy = (by - ay) / 2;
+      next.push(dir === 1 ? [mx - dy, my + dx] : [mx + dy, my - dx]);
+      next.push(pts[i + 1]);
+      dir *= -1;
+    }
+    pts = next;
+  }
+  return pts;
+}
+
+function buildDividerSVG(type) {
+  if (type === 'hilbert') {
+    const pts = [];
+    hilbertPoints(0, 0, 28, 0, 0, 28, 3, pts);
+    const d = pts
+      .map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${(x + 2).toFixed(1)},${(y + 2).toFixed(1)}`)
+      .join(' ');
+    return `
+      <svg viewBox="0 0 32 32" class="w-7 h-7 shrink-0 text-slate-400 dark:text-slate-600">
+        <path d="${d}" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter" />
+      </svg>`;
+  }
+
+  if (type === 'dragon') {
+    const raw = dragonPoints(7);
+    const xs = raw.map((p) => p[0]);
+    const ys = raw.map((p) => p[1]);
+    const minX = Math.min(...xs), maxX = Math.max(...xs);
+    const minY = Math.min(...ys), maxY = Math.max(...ys);
+    const scale = 26 / Math.max(maxX - minX, maxY - minY);
+    const w = (maxX - minX) * scale + 6;
+    const h = (maxY - minY) * scale + 6;
+    const d = raw
+      .map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${((x - minX) * scale + 3).toFixed(1)},${((y - minY) * scale + 3).toFixed(1)}`)
+      .join(' ');
+    return `
+      <svg viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}" class="h-7 w-auto shrink-0 text-slate-400 dark:text-slate-600">
+        <path d="${d}" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" />
+      </svg>`;
+  }
+
+  // Default: sinc(x) = sin(x)/x
+  const samples = 140;
+  const pts = [];
+  for (let i = 0; i <= samples; i++) {
+    const t = -5 * Math.PI + (10 * Math.PI * i) / samples;
+    const y = Math.abs(t) < 1e-6 ? 1 : Math.sin(t) / t;
+    const sx = (i / samples) * 160;
+    const sy = 22 - y * 17;
+    pts.push(`${i === 0 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)}`);
+  }
+  return `
+    <svg viewBox="0 0 160 28" class="w-36 h-7 shrink-0 text-slate-400 dark:text-slate-600">
+      <path d="${pts.join(' ')}" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+    </svg>`;
+}
+
+function renderMathDividers() {
+  document.querySelectorAll('.math-divider').forEach((el) => {
+    const type = el.dataset.curve || 'sinc';
+    el.className = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-4 my-2';
+    el.innerHTML = `
+      <div class="h-px flex-1 bg-slate-200/80 dark:bg-slate-800/80"></div>
+      ${buildDividerSVG(type)}
+      <div class="h-px flex-1 bg-slate-200/80 dark:bg-slate-800/80"></div>
+    `;
+  });
+}
+
 const MATH_EQUATIONS = [
   'f(x) = (σ√2π)⁻¹ exp(−½((x−μ)/σ)²)',
   'P(A | B) = P(B | A)P(A) / P(B)',
@@ -936,6 +1030,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { renderTimeline(); } catch (e) { console.error('Timeline render error:', e); }
   try { initControls(); } catch (e) { console.error('Controls init error:', e); }
   try { initMathBackground(); } catch (e) { console.error('Canvas init error:', e); }
+  try { renderMathDividers(); } catch (e) {}
 
   try {
     const footer = document.getElementById('footer-copyright');
