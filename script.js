@@ -179,7 +179,6 @@ const SITE_CONFIG = {
       title: 'Movies and TV Shows',
       badge: 'Film',
       description: "I enjoy watching movies (and the occasional tv show). My favorite movies include Saving Private Ryan, Kiki's Delivery Service, Forrest Gump, Shawshank Redemption, and more. For tv shows, I enjoyed Breaking Bad, Suits, and Band of Brothers.",
-      notes: ['Replace with a favorite book', 'Add another note'],
     },
     {
       title: 'Piano',
@@ -584,24 +583,38 @@ function renderInterests() {
           </div>
           <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">${item.description}</p>
         </div>
-        ${
-          Array.isArray(item.notes) && item.notes.length
-            ? `<div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-200/70 dark:border-slate-800/80">
-                ${item.notes
-                  .map(
-                    (note) =>
-                      `<span class="px-2.5 py-1 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${note}</span>`
-                  )
-                  .join('')}
-              </div>`
-            : ''
-        }
+
+        <div class="space-y-3 pt-3 border-t border-slate-200/70 dark:border-slate-800/80">
+          ${
+            Array.isArray(item.notes) && item.notes.length
+              ? `<div class="flex flex-wrap gap-1.5">
+                  ${item.notes
+                    .map(
+                      (note) =>
+                        `<span class="px-2.5 py-1 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${note}</span>`
+                    )
+                    .join('')}
+                </div>`
+              : ''
+          }
+          ${
+            item.linkUrl
+              ? `<a
+                  href="${item.linkUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                >
+                  ${item.linkLabel || 'View Portfolio'} →
+                </a>`
+              : ''
+          }
+        </div>
       </article>
     `
     )
     .join('');
 }
-
 function renderParticipation() {
   const container = document.getElementById('participation-timeline');
   if (!container || !Array.isArray(SITE_CONFIG.participation)) return;
