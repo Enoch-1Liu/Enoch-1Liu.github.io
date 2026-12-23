@@ -87,7 +87,7 @@ const SITE_CONFIG = {
       summary:
         "Introduction to group theory and a little connection to the Rubik's Cube.",
       tools: ['Abstract Algebra', 'Group Theory', 'LaTeX'],
-      githubUrl: 'https://github.com/Enoch-1Liu',
+      githubUrl: '',
       pdfUrl: 'pdfs/algebra-cube.pdf',
       demoUrl: '',
       featured: true,
