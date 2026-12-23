@@ -69,13 +69,18 @@
 html {
   color-scheme: light;
 }
-
 html.dark {
   color-scheme: dark;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-glow {
-    animation: none;
-  }
+input[type="range"].dist-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #cbd5e1; /* slate-300 in light mode */
+}
+
+html.dark input[type="range"].dist-slider {
+  background: #1e293b; /* slate-800 in dark mode */
 }
