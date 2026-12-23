@@ -188,8 +188,8 @@ const SITE_CONFIG = {
     },
     {
       title: 'Photography',
-      badge: 'Local',
-      description: 'I am a (very) amateur photographer, mainly into car and nature photography',
+      badge: 'Hobby',
+      description: 'I am a (very) amateur photographer, mainly into car and nature photography. I try to get out the house and take photos whenever possible, and love to bring my camera when I travel.',
       notes: ['Cars', 'Nature'],
       linkUrl: 'https://vsco.co/qwasount/gallery',
       linkLabel: 'VSCO Portfolio',
@@ -198,7 +198,7 @@ const SITE_CONFIG = {
       title: 'Cars & Racing',
       badge: 'Vehicles',
       description: "I'm a huge fan of cars and racing. I especially love Porsches, mostly the 911 series. I enjoy watching IMSA, WEC, GT World Challenge, and recently started watching F1. I particularly enjoy watching the GT3 Class.",
-      notes: ['997.2 911 Turbo S', 'BMW M4 GT3 Evo'],
+      notes: ['997.2 911 Turbo S', 'BMW M4 GT3 Evo', '992.1 911 S/T', '991.2 911 GT2RS'],
     },
   ],
   participation: [
