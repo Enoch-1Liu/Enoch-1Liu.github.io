@@ -132,6 +132,15 @@ const SITE_CONFIG = {
 
   timeline: [
     {
+      period: 'Upcoming — Summer 2027',
+      type: 'Internship',
+      role: 'Operations Intern',
+      organization: 'Susquehanna International Group',
+      highlights: [
+        "I will be joining SIG in their Bala-Cynwyd office on the Operations team.",
+      ],
+    },
+    {
       period: 'September 2026 — Present',
       type: 'Research',
       role: 'Research Assistant',
@@ -147,7 +156,7 @@ const SITE_CONFIG = {
       role: 'Education',
       organization: "B.A. in Mathematics @ Temple University (2026-2028), B.S. in Mathematics & Data Science (Double Major) @ Saint Joseph's University (2024-2026)",
       highlights: [
-        'Coursework: Real Analysis, Linear Algebra, Probability Theory, Stochastic Processes, Abstract Algebra, Complex Analysis, Calculus I-III, Numerical Analysis, Mathematical Optimization (+ Convex Analysis).',
+        'Coursework: Real Analysis, Linear Algebra, Probability Theory, Stochastic Processes, Abstract Algebra, Complex Analysis, Calculus I-III, Numerical Analysis, Mathematical Optimization (+ Convex Analysis)',
         
       ],
     },
@@ -168,9 +177,9 @@ const SITE_CONFIG = {
       role: 'Research Assistant',
       organization: 'Department of Mathematics and Department of Finance @ SJU',
       highlights: [
-        'Conducted statistical research improving confidence interval estimate for the coefficient of variation (specifical inverse coefficient of variation (ICV)). Testing for ICV under non-normality, non-independent and non-identically distributed observations',
+        'Conducted statistical research improving confidence interval estimate for the coefficient of variation (specifical inverse coefficient of variation (ICV)). Testing for ICV under non-normality, non-independent and non-identically distributed observations.',
         'Used Monte-Carlo simulations on various measurement devices in R.',
-        'Developed a Python web scraper for the Finance Department to analyze ~400 Form 10K documents of USA-based energy firms, identifying patent trends related to the 2015 Paris Agreement (treaty to reduce manage climate change)',
+        'Developed a Python web scraper for the Finance Department to analyze ~400 Form 10K documents of USA-based energy firms, identifying patent trends related to the 2015 Paris Agreement (treaty to reduce manage climate change).',
       ],
     }, 
   ],
