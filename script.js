@@ -60,6 +60,7 @@ const SITE_CONFIG = {
       title: 'SAIR Understanding Challenge',
       tag: 'Discovery',
       year: 'In Progress',
+      yearcolor: 'green', // options: green, blue, amber, rose, purple, slate
       summary:
         "I'll be participating in the SAIRxSIG Understanding Challenge Season 1 online! This is a challenge to understand difficult proofs or ideas in math and to use these discoveries in new ways. If you want to join my team, send me a message!",
       tools: ['AI', 'Lean', 'Mathematical Proofs'],
@@ -72,6 +73,7 @@ const SITE_CONFIG = {
       title: 'Fourier Analysis Visualization',
       tag: 'Visualization',
       year: 'November 2026',
+      yearcolor: 'amber',
       summary:
         'Final project for CIS1051, this project created a visualization of the Fourier Transform using the manim package (developed by 3Blue1Brown). We also created a side project in streamlit that helped visualize simple graphs (2D, 3D, Matrices).',
       tools: ['Python', 'manimgl', 'streamlit', 'Jupyter Notebook'],
@@ -84,6 +86,7 @@ const SITE_CONFIG = {
       title: 'Erdős–Rényi Graph Modelling',
       tag: 'Simulation',
       year: 'July 2026',
+      yearcolor: 'amber',
       summary:
         'Used Monte-Carlo simulations to relate the G(n,p) (probabilistic) model to the G(n,M) (deterministic) model',
       tools: ['Python', 'Jupyter Notebook', 'NumPy', 'NetworkX'],
@@ -96,6 +99,7 @@ const SITE_CONFIG = {
       title: 'Abstract Algebra & the Rubiks Cube',
       tag: 'Algebra',
       year: 'February 2026',
+      yearcolor: 'amber',
       summary:
         "Introduction to group theory and a little connection to the Rubik's Cube.",
       tools: ['Abstract Algebra', 'Group Theory', 'LaTeX'],
@@ -108,6 +112,7 @@ const SITE_CONFIG = {
       title: 'Monte Carlo Simulation Engine',
       tag: 'Simulation',
       year: '2025',
+      yearcolor: 'amber',
       summary:
         'Placeholder Project',
       tools: ['Python', 'NumPy', 'SciPy', 'Monte Carlo'],
@@ -120,6 +125,7 @@ const SITE_CONFIG = {
       title: 'Causal Inference & Propensity Matching',
       tag: 'Causal Inference',
       year: '2024',
+      yearcolor: 'amber',
       summary:
         'Placeholder Project',
       tools: ['R', 'tidyverse', 'GLMs', 'LaTeX'],
@@ -489,6 +495,15 @@ function renderProjectFilters() {
   });
 }
 
+const YEAR_BADGE_COLORS = {
+  green: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
+  blue: 'bg-sky-500/10 text-sky-700 dark:text-sky-400',
+  amber: 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
+  rose: 'bg-rose-500/10 text-rose-700 dark:text-rose-400',
+  purple: 'bg-purple-500/10 text-purple-700 dark:text-purple-400',
+  slate: 'bg-slate-500/10 text-slate-700 dark:text-slate-300',
+};
+
 function renderProjects() {
   const grid = document.getElementById('projects-grid');
   if (!grid) return;
@@ -500,13 +515,17 @@ function renderProjects() {
   });
 
   grid.innerHTML = filtered
-    .map(
-      (project) => `
+    .map((project) => {
+      const isInProgress = String(project.year).trim().toLowerCase() === 'in progress';
+      const colorKey = project.yearColor || (isInProgress ? 'green' : 'blue');
+      const yearBadgeClass = YEAR_BADGE_COLORS[colorKey] || YEAR_BADGE_COLORS.blue;
+
+      return `
       <article class="flex flex-col justify-between p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-slate-900/75 hover:border-indigo-400/60 dark:hover:border-indigo-500/60 hover:shadow-lg hover:shadow-slate-200/40 dark:hover:shadow-black/40 transition-all backdrop-blur-sm">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">${project.tag}</span>
-            <span class="font-mono text-xs text-slate-400 dark:text-slate-500">${project.year}</span>
+            <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold ${yearBadgeClass}">${project.year}</span>
           </div>
           <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2.5">${project.title}</h3>
           <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">${project.summary}</p>
@@ -558,8 +577,8 @@ function renderProjects() {
           </div>
         </div>
       </article>
-    `
-    )
+    `;
+    })
     .join('');
 }
 
