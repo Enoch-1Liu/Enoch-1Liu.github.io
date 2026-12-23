@@ -136,6 +136,7 @@ const SITE_CONFIG = {
       type: 'Internship',
       role: 'Operations Intern',
       organization: 'Susquehanna International Group',
+      logo: 'images/sig-logo.png',
       highlights: [
         "I will be joining SIG in their Bala-Cynwyd office this upcoming summer on the Operations team.",
       ],
@@ -145,6 +146,7 @@ const SITE_CONFIG = {
       type: 'Research',
       role: 'Research Assistant',
       organization: 'Data Science Institute - Fox School of Business at Temple University',
+      logo: 'images/sods-logo.png',
       highlights: [
         "Working on AI variance of medical jargon outputs from discharge notes using GPT5.2's OpenAI API, measuring usability of AI in identifying missed diagnostic opportunities. ",
         'Building a model collapse test, using compact LLMs in DNA sequencing of certain diseases.',
@@ -155,6 +157,7 @@ const SITE_CONFIG = {
       type: 'Internship',
       role: 'Actuarial Consulting Intern',
       organization: 'WTW',
+      logo: 'images/wtw-logo.png',
       highlights: [
         "Worked on defined benefit (pension) plans totalling ~200,000 participants, using WTW's proprietary actuarial software and Excel for funding and accounting liability calculations.",
         'Worked on Gain/Loss analysis, identifying expected vs. actual liability differences and built a Python script to automate manual work, increasing efficiency by 25% in analysis.',
@@ -166,6 +169,7 @@ const SITE_CONFIG = {
       type: 'Education',
       role: 'Education',
       organization: "B.A. in Mathematics @ Temple University (2026-2028), B.S. in Mathematics & Data Science (Double Major) @ Saint Joseph's University (2024-2026)",
+      logo: 'images/temple-logo.png',
       highlights: [
         'Coursework: Real Analysis, Linear Algebra, Probability Theory, Stochastic Processes, Abstract Algebra, Complex Analysis, Calculus I-III, Numerical Analysis, Mathematical Optimization (+ Convex Analysis)',
         
@@ -176,6 +180,7 @@ const SITE_CONFIG = {
       type: 'Research',
       role: 'Research Assistant',
       organization: 'Department of Mathematics and Department of Finance @ SJU',
+      logo: 'images/sju-logo.png',
       highlights: [
         'Conducted statistical research improving confidence interval estimate for the coefficient of variation (specifical inverse coefficient of variation (ICV)). Testing for ICV under non-normality, non-independent and non-identically distributed observations.',
         'Used Monte-Carlo simulations on various measurement devices in R.',
