@@ -67,6 +67,7 @@ const SITE_CONFIG = {
       pdfUrl: '',
       demoUrl: '',
       featured: true,
+    },
     {
       title: 'Fourier Analysis Visualization',
       tag: 'Visualization',
