@@ -836,6 +836,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { renderProjectFilters(); } catch (e) { console.error('Filter render error:', e); }
   try { renderProjects(); } catch (e) { console.error('Projects render error:', e); }
   try { renderInterests(); } catch (e) { console.error('Interests render error:', e); }
+  try { renderParticipation(); } catch (e) { console.error('Participation render error:', e); }
   try { renderTimeline(); } catch (e) { console.error('Timeline render error:', e); }
   try { initControls(); } catch (e) { console.error('Controls init error:', e); }
   try { initMathBackground(); } catch (e) { console.error('Canvas init error:', e); }
