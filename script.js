@@ -1115,6 +1115,26 @@ function initMathBackground() {
   requestAnimationFrame(draw);
 }
 
+function initBackToTop() {
+  const btn = document.getElementById('back-to-top');
+  if (!btn) return;
+
+  const toggleVisibility = () => {
+    const show = window.scrollY > 240;
+    btn.classList.toggle('opacity-0', !show);
+    btn.classList.toggle('translate-y-3', !show);
+    btn.classList.toggle('pointer-events-none', !show);
+  };
+
+  window.addEventListener('scroll', toggleVisibility, { passive: true });
+  toggleVisibility();
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+
 document.addEventListener('DOMContentLoaded', () => {
   try { renderToolkit(); } catch (e) { console.error('Toolkit render error:', e); }
   try { renderProjectFilters(); } catch (e) { console.error('Filter render error:', e); }
@@ -1126,6 +1146,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { initControls(); } catch (e) { console.error('Controls init error:', e); }
   try { initMathBackground(); } catch (e) { console.error('Canvas init error:', e); }
   try { renderMathDividers(); } catch (e) {}
+  try { initBackToTop(); } catch (e) {}
 
   try {
     const footer = document.getElementById('footer-copyright');
