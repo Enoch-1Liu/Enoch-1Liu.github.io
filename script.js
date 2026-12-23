@@ -177,6 +177,27 @@ const SITE_CONFIG = {
       notes: ['Add game or puzzle'],
     },
   ],
+  participation: [
+    {
+      period: '2025 — Present',
+      type: 'Club / Leadership',
+      role: 'Role Title (e.g., Member / Officer)',
+      organization: 'Organization or Club Name',
+      highlights: [
+        'Describe an event you helped organize, lead, or participate in.',
+        'Add another takeaway or responsibility.',
+      ],
+    },
+    {
+      period: '2024 — 2025',
+      type: 'Volunteer',
+      role: 'Volunteer Role',
+      organization: 'Community Group / Campus Organization',
+      highlights: [
+        'Brief note on what you contributed and who it supported.',
+      ],
+    },
+  ],
 };
 
 const DISTRIBUTIONS = {
