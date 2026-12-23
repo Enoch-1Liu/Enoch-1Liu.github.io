@@ -139,12 +139,10 @@ const SITE_CONFIG = {
     {
       topic: 'Probability',
       title: 'Uniform Draws Until Sum Exceeds 1',
-      prompt:
-        'Let U₁, U₂, … be independent Uniform(0, 1) random variables. What is the expected number of draws N needed for their sum U₁ + U₂ + ⋯ + Uₙ to exceed 1?',
-      hint:
-        'Compute P(N > k) = P(U₁ + ⋯ + Uₖ ≤ 1) as the volume of a k-dimensional simplex, then sum P(N > k) over k ≥ 0.',
-      solution:
-        'The region {uᵢ ≥ 0, ∑ uᵢ ≤ 1} is the standard k-simplex with volume 1/k!, so P(N > k) = 1/k!. By the tail-sum formula, 𝔼[N] = ∑_{k=0}^∞ P(N > k) = ∑_{k=0}^∞ 1/k! = e ≈ 2.71828.',
+      prompt: String.raw`Let $U_1, U_2, \dots \stackrel{\text{i.i.d.}}{\sim} \text{Uniform}(0, 1)$. What is the expected number of draws $N$ needed for their sum $\sum_{i=1}^{N} U_i$ to exceed $1$?`,
+      hint: String.raw`Compute $P(N > k) = P(U_1 + \dots + U_k \le 1)$ as the volume of a $k$-dimensional simplex, then use the tail-sum formula.`,
+      solution: String.raw`The region $\{u_i \ge 0,\; \sum_{i=1}^k u_i \le 1\}$ is the standard $k$-simplex with volume $\frac{1}{k!}$, so $P(N > k) = \frac{1}{k!}$. Therefore,
+      $$\mathbb{E}[N] = \sum_{k=0}^{\infty} P(N > k) = \sum_{k=0}^{\infty} \frac{1}{k!} = e \approx 2.71828.$$`,
     },
     {
       topic: 'Combinatorics',
@@ -653,6 +651,7 @@ function renderPuzzle() {
     </div>
   `;
 
+  renderMath(card);
   const hintBtn = document.getElementById('toggle-hint-btn');
   const solBtn = document.getElementById('toggle-solution-btn');
   const hintBox = document.getElementById('puzzle-hint');
@@ -955,6 +954,20 @@ function renderMathDividers() {
   });
 }
 
+function renderMath(el) {
+  if (typeof renderMathInElement === 'function' && el) {
+    renderMathInElement(el, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\(', right: '\\)', display: false },
+        { left: '\\[', right: '\\]', display: true },
+      ],
+      throwOnError: false,
+    });
+  }
+}
+
 const MATH_EQUATIONS = [
   'f(x) = (σ√2π)⁻¹ exp(−½((x−μ)/σ)²)',
   'P(A | B) = P(B | A)P(A) / P(B)',
@@ -1141,12 +1154,13 @@ document.addEventListener('DOMContentLoaded', () => {
   try { renderProjects(); } catch (e) { console.error('Projects render error:', e); }
   try { renderInterests(); } catch (e) { console.error('Interests render error:', e); }
   try { renderParticipation(); } catch (e) { console.error('Participation render error:', e); }
-  try { initPuzzleWidget(); } catch (e) {}
+  try { initPuzzleWidget(); } catch (e) {console.error('Puzzle render error:', e); }
   try { renderTimeline(); } catch (e) { console.error('Timeline render error:', e); }
   try { initControls(); } catch (e) { console.error('Controls init error:', e); }
   try { initMathBackground(); } catch (e) { console.error('Canvas init error:', e); }
-  try { renderMathDividers(); } catch (e) {}
-  try { initBackToTop(); } catch (e) {}
+  try { renderMathDividers(); } catch (e) {console.error('Dividers render error:', e); }
+  try { renderMath(); } catch (e) {console.error('LaTeX render error:', e); }
+  try { initBackToTop(); } catch (e) {console.error('Back to top button render error:', e); }
 
   try {
     const footer = document.getElementById('footer-copyright');
