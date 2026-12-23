@@ -208,7 +208,7 @@ const SITE_CONFIG = {
     {
       title: 'Cars & Racing',
       badge: 'Vehicles',
-      description: "I'm a huge fan of cars and racing. I especially love Porsches, mostly the 911 series. I enjoy watching IMSA, and recently, F1. I particularly enjoy watching the GT3 Class. I also started sim racing, and my favorite track is Spa-Francorchamps.",
+      description: "I'm a huge fan of cars and racing. I especially love Porsches, mostly the 911 series. I enjoy watching IMSA, WEC, Nürburgring 24 Hours, and recently, F1. I particularly enjoy watching the GT3 Class. I also started sim racing, and my favorite track is Spa-Francorchamps.",
       notes: ['997.2 911 Turbo S', 'BMW M4 GT3 Evo', '992.1 911 S/T', '991.2 911 GT2RS'],
     },
   ],
