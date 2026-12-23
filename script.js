@@ -719,6 +719,7 @@ const MATH_EQUATIONS = [
   '∇ℓ(θ) = 0',
   'Gal(𝐾/ℚ)≅(ℤ/𝑚ℤ)×',
   'ℱ{g}(f) = ∫₋∞^∞ g(t)e⁻²πⁱᶠᵗ dt',
+  'e^(iπ) + 1 = 0',
 ];
 
 function initMathBackground() {
