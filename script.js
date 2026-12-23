@@ -969,6 +969,7 @@ function renderMath(el) {
 }
 
 const MATH_EQUATIONS = [
+  String.raw'$f(x) = (\sigma \sqrt{2 \pi})^{-1} \text{exp}(- \frac{1}{2}((x - \mu)/\sigma)^2)$',
   'f(x) = (σ√2π)⁻¹ exp(−½((x−μ)/σ)²)',
   'P(A | B) = P(B | A)P(A) / P(B)',
   '𝔼[X] = ∫₋∞^∞ x f(x) dx',
