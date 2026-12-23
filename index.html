@@ -14,9 +14,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Replace the Inter / Plus Jakarta Sans Google Fonts link with: -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css"
   />
   <script>
     (function () {
@@ -37,14 +42,14 @@
   </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
+<script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Computer Modern Serif"', 'Georgia', 'serif'],
+            sans: ['"Computer Modern Serif"', 'Georgia', 'serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
         },
@@ -240,28 +245,11 @@
           <p class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">01 / About</p>
           <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">A Little About My Work</h2>
         </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div id="about-bio" class="lg:col-span-6 space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed text-base">
-            <p>I'm Enoch Liu, a math student at Temple University focused on probability theory, statistical inference, and quantitative modeling. I enjoy bridging rigorous proofs and theoretical foundations with practical computational tools.</p>
-            <p>My work centers on applied quantitative solutions to real world problems and understanding mathematical topics and how they can be used to solve complex problems.</p>
-            <p>In my experiences, I've worked mostly in Python, R and Excel across academic research in Finance, Statistics and Data Science, as well as actuarial work, and this upcoming summer, in financial markets at SIG.</p>
-          </div>
-
-          <div id="about-highlights" class="lg:col-span-6 grid grid-cols-1 gap-4">
-            <div class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-slate-900/70 backdrop-blur-sm">
-              <div class="flex items-center gap-3 mb-2"><span class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-mono text-sm font-bold">𝔼</span><h3 class="font-display font-bold text-slate-900 dark:text-white">Statistical Modeling</h3></div>
-              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Learning about probability, statistics, and applied math topics.</p>
-            </div>
-            <div class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-slate-900/70 backdrop-blur-sm">
-              <div class="flex items-center gap-3 mb-2"><span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-mono text-sm font-bold">∫</span><h3 class="font-display font-bold text-slate-900 dark:text-white">Quantitative Analysis</h3></div>
-              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Applying stochastic processes, Monte Carlo simulation, and optimization to mathematical concepts and interesting problems.</p>
-            </div>
-            <div class="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/85 dark:bg-slate-900/70 backdrop-blur-sm">
-              <div class="flex items-center gap-3 mb-2"><span class="w-8 h-8 rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center font-mono text-sm font-bold">∑</span><h3 class="font-display font-bold text-slate-900 dark:text-white">Reproducible Research</h3></div>
-              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Working on AI, data analysis, and mathematical concepts to apply in real projects and scenarios.</p>
-            </div>
-          </div>
+    
+        <div id="about-bio" class="max-w-3xl space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed text-base">
+          <p>I'm Enoch Liu, a math student at Temple University focused on probability theory, statistical inference, and quantitative modeling. I enjoy bridging rigorous proofs and theoretical foundations with practical computational tools.</p>
+          <p>My work centers on applied quantitative solutions to real world problems and understanding mathematical topics and how they can be used to solve complex problems.</p>
+          <p>In my experiences, I've worked mostly in Python, R and Excel across academic research in Finance, Statistics and Data Science, as well as actuarial work, and this upcoming summer, in financial markets at SIG.</p>
         </div>
       </div>
     </section>
