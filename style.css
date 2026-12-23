@@ -65,3 +65,17 @@
   background: #818cf8;
   box-shadow: 0 0 0 4px #020617;
 }
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow {
+    animation: none;
+  }
+}
