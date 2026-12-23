@@ -3,26 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects Archive — Enoch Liu</title>
-    <!-- SVG favicon (crisp vector + dark mode support) -->
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Projects — Enoch Liu</title>
+  <meta name="description" content="Mathematics, statistics, and quantitative modeling projects by Enoch Liu." />
 
-  <!-- Fallback raster icons (optional, good for older browsers & PWA/bookmarks) -->
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css"
+  />
+
   <script>
     (function () {
       try {
         var stored = localStorage.getItem('enoch-portfolio-theme');
         if (stored === 'light') document.documentElement.classList.remove('dark');
         else if (stored === 'dark') document.documentElement.classList.add('dark');
-        else if (!window.matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.classList.add('dark');
-      } catch (e) { document.documentElement.classList.add('dark'); }
+        else if (!window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
     })();
   </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -30,8 +39,8 @@
       theme: {
         extend: {
           fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Computer Modern Serif"', 'Georgia', 'serif'],
+            sans: ['"Computer Modern Serif"', 'Georgia', 'serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
         },
@@ -41,46 +50,81 @@
   <link rel="stylesheet" href="style.css" />
   <script src="script.js" defer></script>
 </head>
-<body class="relative bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 font-sans antialiased overflow-x-hidden">
+
+<body class="relative bg-slate-50 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-indigo-400 transition-colors duration-300 overflow-x-hidden">
   <canvas id="math-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-95" aria-hidden="true"></canvas>
 
-  <header class="fixed top-0 inset-x-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#070b14]/80 backdrop-blur-md">
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#070b14]/80 backdrop-blur-md transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-indigo-500 text-white font-display font-bold text-sm flex items-center justify-center">EL</span>
-        <span class="font-display font-bold text-base text-slate-900 dark:text-white">Enoch Liu</span>
+      <a href="index.html" class="group flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500" aria-label="Back to home">
+        <span class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-indigo-500 text-white font-display font-bold text-sm flex items-center justify-center tracking-tight shadow-sm group-hover:scale-105 transition-transform">EL</span>
+        <span class="font-display font-bold text-base tracking-tight text-slate-900 dark:text-white">Enoch Liu</span>
       </a>
-      <div class="flex items-center gap-3">
-        <a href="index.html" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-sm font-medium">Home</a>
+
+      <nav class="hidden md:flex items-center gap-1" aria-label="Primary navigation">
+        <a href="index.html#about" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors">About</a>
+        <a href="index.html#toolkit" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors">Toolkit</a>
+        <a href="projects.html" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 transition-colors">Projects</a>
+        <a href="interests.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors">Interests</a>
+        <a href="index.html#timeline" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors">Timeline</a>
+        <a href="index.html#contact" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
         <button id="theme-toggle" type="button" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:border-indigo-400 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all" aria-label="Toggle color theme" title="Toggle Light / Dark Mode">
-  <!-- Sun icon (visible in dark mode) -->
-  <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-  </svg>
-  <!-- Moon icon (visible in light mode) -->
-  <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-  </svg>
-</button>
+          <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300" aria-label="Open navigation menu" aria-expanded="false">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
       </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#070b14]/95 backdrop-blur-lg">
+      <nav class="px-4 py-4 flex flex-col gap-1" aria-label="Mobile navigation">
+        <a href="index.html#about" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80">About</a>
+        <a href="index.html#toolkit" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80">Toolkit</a>
+        <a href="projects.html" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-500/10">Projects</a>
+        <a href="interests.html" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80">Interests</a>
+        <a href="index.html#timeline" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80">Timeline</a>
+        <a href="index.html#contact" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80">Contact</a>
+      </nav>
     </div>
   </header>
 
-  <main class="relative z-10 pt-28 pb-20">
+  <main id="top" class="relative z-10 pt-28 pb-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
         <div>
           <p class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">Archive</p>
-          <h1 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">All Projects</h1>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+            All Projects & Writeups
+          </h1>
+          <p class="mt-2 text-slate-600 dark:text-slate-400 max-w-2xl">
+            Quantitative modeling, statistical analysis, mathematical writeups, and code repositories.
+          </p>
         </div>
-        <div id="project-filters" class="flex flex-wrap gap-2"></div>
+        <div id="project-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by tag"></div>
       </div>
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6" data-featured="false"></div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated from SITE_CONFIG.projects -->
+      </div>
     </div>
   </main>
 
-  <footer class="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
-    <p id="footer-copyright">© 2026 Enoch Liu. All rights reserved.</p>
+  <footer class="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 py-10 bg-white/40 dark:bg-[#070b14]/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <p id="footer-copyright">© 2026 Enoch Liu. All rights reserved.</p>
+      <a href="#top" class="inline-flex items-center gap-1.5 font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Back to top ↑</a>
+    </div>
   </footer>
 </body>
 </html>
