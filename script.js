@@ -150,6 +150,33 @@ const SITE_CONFIG = {
       ],
     },
   ],
+  
+  interests: [
+    {
+      title: 'Reading & Essays',
+      badge: 'Books',
+      description: 'Add books, history, philosophy, or essays you are currently reading.',
+      notes: ['Replace with a favorite book', 'Add another note'],
+    },
+    {
+      title: 'Music & Listening',
+      badge: 'Audio',
+      description: 'Albums, genres, or artists you put on while studying or winding down.',
+      notes: ['Add artist / album', 'Add soundtrack or playlist'],
+    },
+    {
+      title: 'Food & Coffee',
+      badge: 'Local',
+      description: 'Favorite cafés around Philadelphia, recipes to try, or comfort meals.',
+      notes: ['Add café spot', 'Add recipe'],
+    },
+    {
+      title: 'Games & Puzzles',
+      badge: 'Off-screen',
+      description: 'Board games, puzzles, or casual games outside of math.',
+      notes: ['Add game or puzzle'],
+    },
+  ],
 };
 
 const DISTRIBUTIONS = {
@@ -496,6 +523,39 @@ function renderTimeline() {
     .join('');
 }
 
+function renderInterests() {
+  const grid = document.getElementById('interests-grid');
+  if (!grid || !Array.isArray(SITE_CONFIG.interests)) return;
+
+  grid.innerHTML = SITE_CONFIG.interests
+    .map(
+      (item) => `
+      <article class="p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-slate-900/75 backdrop-blur-sm flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white">${item.title}</h2>
+            <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">${item.badge}</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">${item.description}</p>
+        </div>
+        ${
+          Array.isArray(item.notes) && item.notes.length
+            ? `<div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-200/70 dark:border-slate-800/80">
+                ${item.notes
+                  .map(
+                    (note) =>
+                      `<span class="px-2.5 py-1 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${note}</span>`
+                  )
+                  .join('')}
+              </div>`
+            : ''
+        }
+      </article>
+    `
+    )
+    .join('');
+}
+
 function initControls() {
   const themeBtn = document.getElementById('theme-toggle');
   if (themeBtn) {
@@ -729,6 +789,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { renderToolkit(); } catch (e) { console.error('Toolkit render error:', e); }
   try { renderProjectFilters(); } catch (e) { console.error('Filter render error:', e); }
   try { renderProjects(); } catch (e) { console.error('Projects render error:', e); }
+  try { renderInterests(); } catch (e) { console.error('Interests render error:', e); }
   try { renderTimeline(); } catch (e) { console.error('Timeline render error:', e); }
   try { initControls(); } catch (e) { console.error('Controls init error:', e); }
   try { initMathBackground(); } catch (e) { console.error('Canvas init error:', e); }
