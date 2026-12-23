@@ -61,7 +61,7 @@ const SITE_CONFIG = {
       tag: 'Discovery',
       year: 'In Progress',
       summary:
-        "I'll be participating in the SAIRxSIG Understanding Challenge Season 1 online! This is a challenge to understand difficult proofs or ideas in math and to use these discoveries in new ways. If you want to join my team, send me a message! (I'm team #1 of 300+) ",
+        "I'll be participating in the SAIRxSIG Understanding Challenge Season 1 online! This is a challenge to understand difficult proofs or ideas in math and to use these discoveries in new ways. If you want to join my team, send me a message!",
       tools: ['AI', 'Lean', 'Mathematical Proofs'],
       githubUrl: 'https://github.com/SAIRcompetition/understanding-challenge-season1',
       pdfUrl: '',
@@ -151,16 +151,6 @@ const SITE_CONFIG = {
       ],
     },
     {
-      period: '2024 — 2028',
-      type: 'Education',
-      role: 'Education',
-      organization: "B.A. in Mathematics @ Temple University (2026-2028), B.S. in Mathematics & Data Science (Double Major) @ Saint Joseph's University (2024-2026)",
-      highlights: [
-        'Coursework: Real Analysis, Linear Algebra, Probability Theory, Stochastic Processes, Abstract Algebra, Complex Analysis, Calculus I-III, Numerical Analysis, Mathematical Optimization (+ Convex Analysis)',
-        
-      ],
-    },
-    {
       period: 'Summer 2026',
       type: 'Internship',
       role: 'Actuarial Consulting Intern',
@@ -169,6 +159,16 @@ const SITE_CONFIG = {
         "Worked on defined benefit (pension) plans totalling ~200,000 participants, using WTW's proprietary actuarial software and Excel for funding and accounting liability calculations.",
         'Worked on Gain/Loss analysis, identifying expected vs. actual liability differences and built a Python script to automate manual work, increasing efficiency by 25% in analysis.',
         'On the ADG-East team based in the Philadelphia office.',
+      ],
+    },
+    {
+      period: '2024 — 2028',
+      type: 'Education',
+      role: 'Education',
+      organization: "B.A. in Mathematics @ Temple University (2026-2028), B.S. in Mathematics & Data Science (Double Major) @ Saint Joseph's University (2024-2026)",
+      highlights: [
+        'Coursework: Real Analysis, Linear Algebra, Probability Theory, Stochastic Processes, Abstract Algebra, Complex Analysis, Calculus I-III, Numerical Analysis, Mathematical Optimization (+ Convex Analysis)',
+        
       ],
     },
     {
