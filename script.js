@@ -181,6 +181,8 @@ const SITE_CONFIG = {
         'Used Monte-Carlo simulations on various measurement devices in R.',
         'Developed a Python web scraper for the Finance Department to analyze ~400 Form 10K documents of USA-based energy firms, identifying patent trends related to the 2015 Paris Agreement (treaty to reduce manage climate change).',
       ],
+      linkUrl: 'https://enoch-1liu.github.io/interests.html',
+      linkLabel: 'Other Experiences/Interests',
     }, 
   ],
   interests: [
