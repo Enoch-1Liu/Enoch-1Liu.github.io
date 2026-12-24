@@ -285,7 +285,7 @@ const SITE_CONFIG = {
 const DISTRIBUTIONS = {
   normal: {
     filename: 'normal_density.R',
-    formula: 'f(x) = (σ√2π)⁻¹ exp(−½((x−μ)/σ)²)',
+    formula: String.raw`f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\tfrac{1}{2}\left(\tfrac{x-\mu}{\sigma}\right)^2\right)`,
     baseMu: 0,
     baseSigma: 1.0,
     density: (x, mu, sigma) => {
@@ -295,7 +295,7 @@ const DISTRIBUTIONS = {
   },
   skewed: {
     filename: 'lognormal_pdf.R',
-    formula: 'f(x) = (xσ√2π)⁻¹ exp(−(ln x−μ)² / 2σ²)',
+    formula: String.raw`f(x) = \frac{1}{x\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(\ln x - \mu)^2}{2\sigma^2}\right)`,
     baseMu: 0.4,
     baseSigma: 0.8,
     density: (x, mu, sigma) => {
@@ -307,7 +307,7 @@ const DISTRIBUTIONS = {
   },
   bimodal: {
     filename: 'gaussian_mixture.R',
-    formula: 'f(x) = π₁·N(μ₁, σ₁²) + π₂·N(μ₂, σ₂²)',
+    formula: String.raw`f(x) = \pi_1\,\mathcal{N}(\mu_1, \sigma_1^2) + \pi_2\,\mathcal{N}(\mu_2, \sigma_2^2)`,
     baseMu: 0,
     baseSigma: 1.0,
     density: (x, mu, sigma) => {
@@ -1003,14 +1003,40 @@ function initMathBackground() {
     alpha: 0.07 + Math.random() * 0.09,
   }));
 
-  const equations = MATH_EQUATIONS.map((text, i) => ({
-    text,
-    x: (i + 0.5) / MATH_EQUATIONS.length,
-    y: 0.16 + ((i * 0.19) % 0.68),
-    vx: (i % 2 === 0 ? 1 : -1) * (0.00007 + (i % 3) * 0.000025),
-    vy: Math.sin(i * 1.7) * 0.00003,
-    size: 12 + (i % 2) * 2,
-    alpha: 0.09 + (i % 3) * 0.025,
+  let eqLayer = document.getElementById('math-eq-layer');
+  if (!eqLayer) {
+    eqLayer = document.createElement('div');
+    eqLayer.id = 'math-eq-layer';
+    eqLayer.className = 'fixed inset-0 pointer-events-none z-0 overflow-hidden select-none';
+    eqLayer.setAttribute('aria-hidden', 'true');
+    canvas.insertAdjacentElement('afterend', eqLayer);
+  }
+  eqLayer.innerHTML = '';
+
+  const equations = MATH_EQUATIONS.map((latex, i) => {
+    const el = document.createElement('span');
+    el.className = 'absolute left-0 top-0 whitespace-nowrap text-indigo-600 dark:text-indigo-400';
+    el.style.fontSize = `${12 + (i % 2) * 2}px`;
+    el.style.opacity = String(0.11 + (i % 3) * 0.03);
+    el.style.willChange = 'transform';
+
+    if (typeof katex !== 'undefined') {
+      katex.render(latex, el, { displayMode: false, throwOnError: false });
+    } else {
+      el.textContent = latex;
+    }
+
+    eqLayer.appendChild(el);
+
+    return {
+      el,
+      x: (i + 0.5) / MATH_EQUATIONS.length,
+      y: 0.16 + ((i * 0.19) % 0.68),
+      vx: (i % 2 === 0 ? 1 : -1) * (0.00007 + (i % 3) * 0.000025),
+      vy: Math.sin(i * 1.7) * 0.00003,
+    };
+  });
+
   }));
 
   const nodes = Array.from({ length: 16 }, () => ({
@@ -1107,18 +1133,18 @@ function initMathBackground() {
     });
 
     // 5. Moving equations
+    // 5. Moving equations (KaTeX DOM layer)
     equations.forEach((eq, idx) => {
       eq.x += eq.vx;
       eq.y += eq.vy + Math.sin(time * 0.0004 + idx) * 0.00004;
-      if (eq.x > 1.15) eq.x = -0.15;
-      if (eq.x < -0.15) eq.x = 1.15;
+      if (eq.x > 1.15) eq.x = -0.2;
+      if (eq.x < -0.2) eq.x = 1.15;
       if (eq.y > 0.95) eq.y = 0.08;
       if (eq.y < 0.08) eq.y = 0.95;
 
-      ctx.font = `${eq.size}px "JetBrains Mono", monospace`;
-      ctx.fillStyle = `rgba(${eqRgb}, ${isDark ? eq.alpha : eq.alpha * 0.8})`;
-      ctx.fillText(eq.text, eq.x * width, eq.y * height);
+      eq.el.style.transform = `translate3d(${(eq.x * width).toFixed(1)}px, ${(eq.y * height).toFixed(1)}px, 0)`;
     });
+
 
     time += 16;
     requestAnimationFrame(draw);
