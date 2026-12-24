@@ -53,6 +53,7 @@
   </script>
   <link rel="stylesheet" href="style.css" />
   <script src="script.js" defer></script>
+  <script src="minigames.js" defer></script>
   <script src="puzzles-data.js" defer></script>
   <script src="puzzles.js" defer></script>
   <script src="calendar-puzzle.js" defer></script>
@@ -218,8 +219,33 @@
         </div>
       </div>
     </section>
+
+    <div class="math-divider" data-curve="dragon" aria-hidden="true"></div>
+
+    <section id="minigames-arcade" class="py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <p class="font-mono text-xs uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">Math Arcade</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Interactive Minigames
+          </h2>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+            Six browser-native math games spanning linear algebra over $\mathbb{F}_2$, permutation groups, affine geometry, expected value, planar graphs, and run-length logic.
+          </p>
+        </div>
+
+        <!-- Game Tabs -->
+        <div id="arcade-tabs" class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Select a minigame"></div>
+
+        <!-- Active Game Container -->
+        <div id="arcade-stage" class="p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/90 dark:bg-slate-900/75 backdrop-blur-sm">
+          <!-- Populated by minigames.js -->
+        </div>
+      </div>
+    </section>
   </main>
 
+  
   <footer class="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 py-8 bg-white/40 dark:bg-[#070b14]/60">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
       <p>Enoch Liu · Philadelphia, PA · Updated Dec 2026</p>
