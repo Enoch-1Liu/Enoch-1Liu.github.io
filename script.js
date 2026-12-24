@@ -388,7 +388,13 @@ function updateDistributionPlot() {
   if (statPeak) statPeak.textContent = maxVal.toFixed(2);
 
   if (fn) fn.textContent = d.filename;
-  if (fm) fm.textContent = d.formula;
+  if (fm) {
+  if (typeof katex !== 'undefined') {
+    katex.render(d.formula, fm, { displayMode: false, throwOnError: false });
+  } else {
+    fm.textContent = d.formula;
+  }
+}
   if (muVal) muVal.textContent = mu.toFixed(1);
   if (sigmaVal) sigmaVal.textContent = sigma.toFixed(1);
   if (statMu) statMu.textContent = mu.toFixed(2);
