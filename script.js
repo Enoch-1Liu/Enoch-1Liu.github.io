@@ -60,7 +60,7 @@ const SITE_CONFIG = {
       title: 'SAIR Understanding Challenge',
       tag: 'Discovery',
       year: 'In Progress',
-      yearcolor: 'green', // options: green, blue, amber, rose, purple, slate
+      yearColor: 'green', // options: green, blue, amber, rose, purple, slate
       summary:
         "I'll be participating in the SAIRxSIG Understanding Challenge Season 1 online! This is a challenge to understand difficult proofs or ideas in math and to use these discoveries in new ways. If you want to join my team, send me a message!",
       tools: ['AI', 'Lean', 'Mathematical Proofs'],
@@ -73,7 +73,7 @@ const SITE_CONFIG = {
       title: 'Fourier Analysis Visualization',
       tag: 'Visualization',
       year: 'November 2026',
-      yearcolor: 'amber',
+      yearColor: 'amber',
       summary:
         'Final project for CIS1051, this project created a visualization of the Fourier Transform using the manim package (developed by 3Blue1Brown). We also created a side project in streamlit that helped visualize simple graphs (2D, 3D, Matrices).',
       tools: ['Python', 'manimgl', 'streamlit', 'Jupyter Notebook'],
@@ -86,7 +86,7 @@ const SITE_CONFIG = {
       title: 'Erdős–Rényi Graph Modelling',
       tag: 'Simulation',
       year: 'July 2026',
-      yearcolor: 'amber',
+      yearColor: 'amber',
       summary:
         'Used Monte-Carlo simulations to relate the G(n,p) (probabilistic) model to the G(n,M) (deterministic) model',
       tools: ['Python', 'Jupyter Notebook', 'NumPy', 'NetworkX'],
@@ -99,7 +99,7 @@ const SITE_CONFIG = {
       title: 'Abstract Algebra & the Rubiks Cube',
       tag: 'Algebra',
       year: 'February 2026',
-      yearcolor: 'amber',
+      yearColor: 'amber',
       summary:
         "Introduction to group theory and a little connection to the Rubik's Cube.",
       tools: ['Abstract Algebra', 'Group Theory', 'LaTeX'],
@@ -112,7 +112,7 @@ const SITE_CONFIG = {
       title: 'Monte Carlo Simulation Engine',
       tag: 'Simulation',
       year: '2025',
-      yearcolor: 'amber',
+      yearColor: 'amber',
       summary:
         'Placeholder Project',
       tools: ['Python', 'NumPy', 'SciPy', 'Monte Carlo'],
@@ -125,7 +125,7 @@ const SITE_CONFIG = {
       title: 'Causal Inference & Propensity Matching',
       tag: 'Causal Inference',
       year: '2024',
-      yearcolor: 'amber',
+      yearColor: 'amber',
       summary:
         'Placeholder Project',
       tools: ['R', 'tidyverse', 'GLMs', 'LaTeX'],
@@ -399,7 +399,6 @@ function updateDistributionPlot() {
   if (sigmaVal) sigmaVal.textContent = sigma.toFixed(1);
   if (statMu) statMu.textContent = mu.toFixed(2);
   if (statSigma) statSigma.textContent = sigma.toFixed(2);
-  if (statR2) statR2.textContent = d.r2;
 }
 
 function initDistributionControls() {
