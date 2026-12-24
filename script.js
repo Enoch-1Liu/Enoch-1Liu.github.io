@@ -974,17 +974,17 @@ function renderMath(el) {
 }
 
 const MATH_EQUATIONS = [
-  String.raw`f(x) = (\sigma \sqrt{2 \pi})^{-1} \text{exp}(- \frac{1}{2}((x - \mu)/\sigma)^2)`,
-  'f(x) = (σ√2π)⁻¹ exp(−½((x−μ)/σ)²)',
-  'P(A | B) = P(B | A)P(A) / P(B)',
-  '𝔼[X] = ∫₋∞^∞ x f(x) dx',
-  'Var(X) = 𝔼[X²] − (𝔼[X])²',
-  'ŷ = Xβ̂,   β̂ = (XᵀX)⁻¹Xᵀy',
-  '∇ℓ(θ) = 0',
-  'Gal(𝐾/ℚ)≅(ℤ/𝑚ℤ)×',
-  'ℱ{g}(f) = ∫₋∞^∞ g(t)e⁻²πⁱᶠᵗ dt',
-  'e^(iπ) + 1 = 0',
+  String.raw`f(x) = \frac{1}{\sigma\sqrt{2\pi}}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)`,
+  String.raw`P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}`,
+  String.raw`\mathbb{E}[X] = \int_{-\infty}^{\infty} x\,f(x)\,dx`,
+  String.raw`\operatorname{Var}(X) = \mathbb{E}[X^2] - (\mathbb{E}[X])^2`,
+  String.raw`\hat{y} = X\hat{\beta},\quad \hat{\beta} = (X^{\top}X)^{-1}X^{\top}y`,
+  String.raw`\nabla \ell(\theta) = 0`,
+  String.raw`\operatorname{Gal}(K/\mathbb{Q}) \cong (\mathbb{Z}/m\mathbb{Z})^{\times}`,
+  String.raw`\mathcal{F}\{g\}(f) = \int_{-\infty}^{\infty} g(t)\,e^{-2\pi i f t}\,dt`,
+  String.raw`e^{i\pi} + 1 = 0`,
 ];
+
 
 function initMathBackground() {
   const canvas = document.getElementById('math-bg-canvas');
@@ -1189,7 +1189,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { initControls(); } catch (e) { console.error('Controls init error:', e); }
   try { initMathBackground(); } catch (e) { console.error('Canvas init error:', e); }
   try { renderMathDividers(); } catch (e) {console.error('Dividers render error:', e); }
-  try { renderMath(); } catch (e) {console.error('LaTeX render error:', e); }
+  try { renderMath(document.body); } catch (e) {console.error('LaTeX render error:', e); }
   try { initBackToTop(); } catch (e) {console.error('Back to top button render error:', e); }
 
   try {
