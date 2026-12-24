@@ -1043,8 +1043,6 @@ function initMathBackground() {
     };
   });
 
-  }));
-
   const nodes = Array.from({ length: 16 }, () => ({
     x: Math.random(),
     y: Math.random(),
