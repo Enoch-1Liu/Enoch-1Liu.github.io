@@ -278,7 +278,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div>
           <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">2D Rubik's Grid (Torus)</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Shift rows and columns with wrap-around to restore 1–16 in order. Order is row-based, increasing left to right (row one is 1-4, row two is 5-8, and so on).</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Shift rows and columns to restore 1–16 in order, increasing left to right (row one is 1-4, row two is 5-8, and so on).</p>
         </div>
         <div class="flex items-center gap-2">
           <button id="lp-reset" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-mono text-xs text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition-colors">Solved State</button>
