@@ -458,6 +458,7 @@ function execCopyFallback(text) {
   }
 }
 
+// Unused
 function renderToolkit() {
   const grid = document.getElementById('toolkit-grid');
   if (!grid) return;
@@ -483,10 +484,25 @@ function renderToolkit() {
     .join('');
 }
 
+function getPageProjects() {
+  const grid = document.getElementById('projects-grid');
+  const featuredOnly = grid && grid.dataset.featured === 'true';
+  return featuredOnly
+    ? SITE_CONFIG.projects.filter((p) => p.featured)
+    : SITE_CONFIG.projects;
+}
+
 function renderProjectFilters() {
   const container = document.getElementById('project-filters');
   if (!container) return;
-  const tags = ['All', ...new Set(SITE_CONFIG.projects.map((p) => p.tag))];
+
+  const pageProjects = getPageProjects();
+  const tags = ['All', ...new Set(pageProjects.map((p) => p.tag))];
+
+  if (!tags.includes(activeTag)) {
+    activeTag = 'All';
+  }
+
   container.innerHTML = tags
     .map((tag) => {
       const isActive = tag === activeTag;
@@ -515,29 +531,26 @@ function renderProjectFilters() {
   });
 }
 
-const YEAR_BADGE_COLORS = {
-  green: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
-  blue: 'bg-sky-500/10 text-sky-700 dark:text-sky-400',
-  amber: 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
-  rose: 'bg-rose-500/10 text-rose-700 dark:text-rose-400',
-  purple: 'bg-purple-500/10 text-purple-700 dark:text-purple-400',
-  slate: 'bg-slate-500/10 text-slate-700 dark:text-slate-300',
-};
-
 function renderProjects() {
   const grid = document.getElementById('projects-grid');
   if (!grid) return;
-  const featuredOnly = grid.dataset.featured === 'true';
 
-  const filtered = SITE_CONFIG.projects.filter((p) => {
-    if (featuredOnly && activeTag === 'All' && !p.featured) return false;
-    return activeTag === 'All' || p.tag === activeTag;
+  const pageProjects = getPageProjects();
+  const target = activeTag.toLowerCase();
+
+  const filtered = pageProjects.filter((p) => {
+    if (activeTag === 'All') return true;
+    const tagMatch = String(p.tag || '').toLowerCase() === target;
+    const toolMatch =
+      Array.isArray(p.tools) &&
+      p.tools.some((t) => String(t).toLowerCase() === target);
+    return tagMatch || toolMatch;
   });
 
   grid.innerHTML = filtered
     .map((project) => {
       const isInProgress = String(project.year).trim().toLowerCase() === 'in progress';
-      const colorKey = project.yearColor || (isInProgress ? 'green' : 'blue');
+      const colorKey = project.yearColor || project.yearcolor || (isInProgress ? 'green' : 'blue');
       const yearBadgeClass = YEAR_BADGE_COLORS[colorKey] || YEAR_BADGE_COLORS.blue;
 
       return `
@@ -605,6 +618,15 @@ function renderProjects() {
     })
     .join('');
 }
+
+const YEAR_BADGE_COLORS = {
+  green: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
+  blue: 'bg-sky-500/10 text-sky-700 dark:text-sky-400',
+  amber: 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
+  rose: 'bg-rose-500/10 text-rose-700 dark:text-rose-400',
+  purple: 'bg-purple-500/10 text-purple-700 dark:text-purple-400',
+  slate: 'bg-slate-500/10 text-slate-700 dark:text-slate-300',
+};
 
 function renderTimeline() {
   const container = document.getElementById('experience-timeline');
