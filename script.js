@@ -70,6 +70,19 @@ const SITE_CONFIG = {
       featured: true,
     },
     {
+      title: 'AI Agent',
+      tag: 'AI',
+      year: 'In Progress',
+      yearColor: 'green', // options: green, blue, amber, rose, purple, slate
+      summary:
+        "I'm currently working on an AI personal assistant agent that manages workflow. It currently pulls my school email information and Canvas calendar, and generates a report. I'm working on adding a mobile connection (through a Telegram bot), user app/interface on Windows and MacOS, and other changeable features I can include in the future. ",
+      tools: ['AI', 'Python', 'SQL'],
+      githubUrl: 'https://github.com/Enoch-1Liu/Agent',
+      pdfUrl: '',
+      demoUrl: '',
+      featured: true,
+    },
+    {
       title: 'Fourier Analysis Visualization',
       tag: 'Visualization',
       year: 'November 2026',
@@ -96,7 +109,7 @@ const SITE_CONFIG = {
       featured: true,
     },
     {
-      title: 'Abstract Algebra & the Rubiks Cube',
+      title: "Abstract Algebra & the Rubik's Cube",
       tag: 'Algebra',
       year: 'February 2026',
       yearColor: 'amber',
@@ -106,7 +119,7 @@ const SITE_CONFIG = {
       githubUrl: '',
       pdfUrl: 'pdfs/algebra-cube.pdf',
       demoUrl: '',
-      featured: true,
+      featured: false,
     },
     {
       title: 'Monte Carlo Simulation Engine',
