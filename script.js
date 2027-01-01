@@ -11,7 +11,7 @@ const SITE_CONFIG = {
     linkedinUrl: 'https://www.linkedin.com/in/enoch-liu1',
     formspreeEndpoint: '',
   },
-
+// not used
   toolkit: [
     {
       category: 'Probability & Theory',
@@ -83,6 +83,19 @@ const SITE_CONFIG = {
       featured: true,
     },
     {
+      title: '1978 Card Game',
+      tag: 'Machine Learning',
+      year: 'December',
+      yearColor: 'amber', // options: green, blue, amber, rose, purple, slate
+      summary:
+        "Simulation analysis of a president-style 4 player card game. Strategy analysis and optimal strategy finding. Designed a Bot Arena for bots with different heuristic approaches. Then designed a MaskedPPO reinfored learning bot to play against other bots, reaching a 45.9% win rate and 11.6% loss rate, up and down from 25% respectively., ",
+      tools: ['Monte Carlo', 'Python', 'Simulations', 'Reinforcement Learning', 'Machine Learning'],
+      githubUrl: 'https://github.com/Enoch-1Liu/1978',
+      pdfUrl: '',
+      demoUrl: '',
+      featured: true,
+    },
+    {
       title: 'Fourier Analysis Visualization',
       tag: 'Visualization',
       year: 'November 2026',
@@ -106,7 +119,7 @@ const SITE_CONFIG = {
       githubUrl: 'https://github.com/Enoch-1Liu/Erdos-Renyi',
       pdfUrl: '',
       demoUrl: '',
-      featured: true,
+      featured: false,
     },
     {
       title: "Abstract Algebra & the Rubik's Cube",
