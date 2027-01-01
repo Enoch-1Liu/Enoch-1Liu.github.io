@@ -85,7 +85,7 @@ const SITE_CONFIG = {
     {
       title: '1978 Card Game',
       tag: 'Machine Learning',
-      year: 'December',
+      year: 'December 2026',
       yearColor: 'amber', // options: green, blue, amber, rose, purple, slate
       summary:
         "Simulation analysis of a president-style 4 player card game. Strategy analysis and optimal strategy finding. Designed a Bot Arena for bots with different heuristic approaches. Then designed a MaskedPPO reinfored learning bot to play against other bots, reaching a 45.9% win rate and 11.6% loss rate, up and down from 25% respectively., ",
